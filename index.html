@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>KFJ 点検報告書</title>
+<meta name="claude:search" content="ドローン点検の写真を並べて、表紙・総まとめ・範囲と条件・撮影位置の図・結果の一覧表・写真と所見・まとめのそろった点検報告書のPDFを作るスマホ用の道具。太陽光パネル・外壁・屋根に対応。記録は端末の中だけに保存する。KFJドローンスクールの受講生限定。">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="点検報告書">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0B1F3A;--blue:#1D5FBF;--gold:#C9A24A;--tint:light-dark(#EEF3FA,#13233D);
+--bg:light-dark(#FFFFFF,#08111F);--panel:light-dark(#F6F8FB,#0E1A2D);--card:light-dark(#FFFFFF,#0E1A2D);
+--ink:light-dark(#0E1726,#E9EEF6);--mute:light-dark(#5A6577,#9AA7BA);--line:light-dark(#DCE2EA,#22314A);
+--ok:light-dark(#17704A,#4CC38A);--ng:light-dark(#B42318,#FF7A6E);--ngbg:light-dark(#FDEDEC,#2E1414);
+--acc:#1D5FBF;--acc2:#0B4FA8;--accbg:light-dark(#E7F1FC,#0F2340);
+--serif:"Shippori Mincho","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;letter-spacing:.02em;background:linear-gradient(180deg,var(--accbg) 0,var(--panel) 420px) no-repeat,var(--panel)}
+body[data-tab=info]{--acc:light-dark(#138A5E,#3CC98F);--acc2:light-dark(#0B6444,#7FDDB4);--accbg:light-dark(#E4F4EC,#0E2A20)}
+body[data-tab=photos]{--acc:light-dark(#D9542B,#FF8A5C);--acc2:light-dark(#A63A17,#FFB394);--accbg:light-dark(#FDEDE6,#331A10)}
+body[data-tab=out]{--acc:light-dark(#4B4BC8,#9494F7);--acc2:light-dark(#2F2F96,#BDBDFB);--accbg:light-dark(#ECECFB,#1C1C3D)}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header.top{color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 18px;position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#0B1F3A 0%,#12325E 55%,#1A4C8C 100%);box-shadow:inset 0 -3px 0 var(--acc),0 8px 20px -14px rgba(11,31,58,.8)}
+header.top:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);opacity:.8}
+.top .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand .kfjlogo{width:44px;height:44px;border-radius:8px;border:1px solid rgba(230,205,146,.45);flex:0 0 auto}
+.brand small{display:block;font-size:12px;letter-spacing:.1em;color:var(--gold);white-space:nowrap}
+.brand h1{margin:2px 0 0;font:700 clamp(21px,6vw,28px)/1.1 var(--serif);letter-spacing:.1em;white-space:nowrap}
+.top .side{display:flex;align-items:flex-end;gap:14px}
+.top .ac{font-size:12px;text-align:right;opacity:.9;line-height:1.35;max-width:38vw}
+.top .ac b{display:block;font:700 14px var(--serif);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;flex:none}
+.gear svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--card);border:1px solid light-dark(#E2E8F0,#22314A);border-radius:10px;padding:18px;margin:0 0 16px;box-shadow:0 10px 24px -18px rgba(11,31,58,.45)}
+.card h2{font:700 19px/1.3 var(--serif);margin:0 0 14px;letter-spacing:.08em;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;border-left:4px solid var(--acc);padding-left:12px;margin-left:-2px}
+.card h2 small{font:500 13px var(--sans);color:var(--mute);letter-spacing:.04em}
+.lead{margin:0 0 6px;font-size:16px}
+.lbl{display:block;font-size:14px;color:var(--mute);margin:16px 0 6px;letter-spacing:.06em}
+.lbl:first-child{margin-top:0}
+.lbl b{color:var(--ng);font-weight:600;font-size:12px;margin-left:6px}
+select,input[type=text],input[type=date],input[type=time],input[type=datetime-local],input[type=number],input[type=tel],input[type=email],textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:11px 14px;font-size:17px}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.add{border-style:dashed;color:var(--acc2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:17px;font-weight:600;letter-spacing:.06em;text-decoration:none;color:inherit;text-align:center}
+.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff;box-shadow:0 8px 18px -12px var(--acc)}
+.btn.wide{width:100%}
+.btn.sm{min-height:44px;font-size:15px;padding:8px 14px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--acc2)}
+.btn.danger{color:var(--ng)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btns .btn{flex:1 1 140px}
+.note{background:var(--accbg);border-left:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6}
+.note.warn{background:var(--ngbg);border-left-color:var(--ng)}
+.foot{font-size:13px;color:var(--mute);line-height:1.7;margin:8px 0 0}
+.foot a{color:var(--acc2)}
+.list{list-style:none;margin:0;padding:0}
+.list>li{border-bottom:1px solid var(--line)}
+.list>li:last-child{border-bottom:0}
+.rowbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:none;border:0;padding:14px 2px 6px;min-height:64px}
+.rowbtn .d{font:700 17px var(--serif);letter-spacing:.04em}
+.rowbtn .m{grid-column:1;color:var(--mute);font-size:14px;line-height:1.5}
+.rowbtn .r{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font:700 22px var(--serif);color:var(--acc2)}
+.rowbtn .r small{display:block;font:500 12px var(--sans);color:var(--mute)}
+.rowops{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:8px}
+.empty{color:var(--mute);text-align:center;padding:22px 0;font-size:15px}
+.sev{display:inline-block;font:700 13px/1.5 var(--sans);border-radius:5px;padding:1px 8px;letter-spacing:.04em;white-space:nowrap;border:1px solid}
+.sev.a{color:#C62828;background:light-dark(#FDECEA,#3A1414);border-color:#C62828}.sev.b{color:light-dark(#B45F00,#F2A84A);background:light-dark(#FFF3E0,#33240F);border-color:#D97706}.sev.c{color:light-dark(#1E63C6,#7FB0F5);background:light-dark(#E8F0FC,#13233D);border-color:#1E63C6}.sev.n{color:light-dark(#2E7D4F,#5CC98A);background:light-dark(#E8F5EC,#10291F);border-color:#2E7D4F}.sev.u{color:var(--mute);background:var(--panel);border-color:var(--line)}
+.sevs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.sevs button{min-height:58px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px;line-height:1.25;padding:6px 4px}
+.sevs button[data-v=a][aria-pressed=true]{background:#C62828;border-color:#C62828;color:#fff}
+.sevs button[data-v=b][aria-pressed=true]{background:#D97706;border-color:#D97706;color:#fff}
+.sevs button[data-v=c][aria-pressed=true]{background:#1E63C6;border-color:#1E63C6;color:#fff}
+.sevs button[data-v=n][aria-pressed=true]{background:#2E7D4F;border-color:#2E7D4F;color:#fff}
+.pl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 2px;align-items:start}
+.pl img,.pl .noimg{width:104px;height:78px;object-fit:cover;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+.pl .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+.pl .t i{font-style:normal;font:700 16px var(--serif);color:var(--acc2)}
+.pl .w{font-size:15px;line-height:1.45;margin-top:2px}
+.pl .f{font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.miss{color:var(--ng);font-size:12px;font-weight:600}
+.hero{display:block;width:100%;max-height:56vh;object-fit:contain;border-radius:8px;background:#111;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pair .hero{max-height:34vh}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.navrow b{font:700 18px var(--serif);color:var(--acc2)}
+.dif{font-size:15px;margin-top:8px;color:var(--acc2);font-weight:700}
+.prog{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
+.prev canvas{display:block;width:100%;height:auto;margin:0 0 14px;border-radius:4px;box-shadow:0 6px 18px -10px rgba(0,0,0,.45);background:#fff}
+.prev .pn{font-size:12px;color:var(--mute);text-align:right;margin:-10px 0 14px}
+.chk{list-style:none;margin:0;padding:0}.chk li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}.chk li:last-child{border-bottom:0}
+.check{display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px}
+.check input{width:24px;height:24px;accent-color:var(--acc);flex:none}
+.cov{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cov img{width:150px;height:84px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}details.more summary{cursor:pointer;color:var(--acc2);font-weight:600;min-height:44px;display:flex;align-items:center}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.1em;font-weight:600}
+nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+nav.tabs a.on{color:var(--acc2)}nav.tabs a.on svg{opacity:1;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:999px;padding:3px 12px;width:48px;height:30px;box-sizing:border-box}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,24,.55)}
+dialog .dh{background:linear-gradient(120deg,#0B1F3A,#1A4C8C);box-shadow:inset 0 -2px 0 var(--gold);color:#fff;padding:16px 20px;font:700 19px var(--serif);letter-spacing:.08em;position:sticky;top:0;z-index:1}
+dialog .dh:focus{outline:none}
+dialog .db{padding:18px 20px 22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;display:none;z-index:20;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);max-width:calc(100vw - 24px);font-size:15px}
+.toast.on{display:block}
+.kinds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.kinds button{min-height:76px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;font-size:17px;padding:10px;line-height:1.35}
+.kinds button small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+@media(max-width:440px){.top .ac{display:none}.brand small{font-size:11px;letter-spacing:.04em}.grid2{grid-template-columns:minmax(0,1fr)}.sevs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.irw{position:relative;cursor:crosshair;line-height:0}.irw img{width:100%;border-radius:8px;display:block}
+.mk{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0B1F3A;color:#fff;font:700 11px/18px var(--sans);text-align:center;background:rgba(11,31,58,.5);pointer-events:none;opacity:.75}
+.mk.on{opacity:1;width:30px;height:30px;line-height:24px;font-size:13px;background:rgba(11,31,58,.75)}.mk.man{font-size:10px}
+.irbar{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.mt th,.mt td{border:1px solid var(--line);padding:7px 8px;text-align:left}.mt th{background:var(--accbg);font-weight:600}.mt tr[data-act]{cursor:pointer}.mt tr.on td{background:light-dark(#FFF8E6,#2a2410);font-weight:700}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:light-dark(#FFF3E0,#33240F);border:1px solid #D97706;font-size:14px;line-height:1.7}
+.pro{margin-top:12px;padding:12px;border-radius:10px;border:1px dashed var(--acc);background:var(--bg)}
+.pro .row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pro .row1 small{color:var(--mute);font-size:12px}
+.pro ul{margin:8px 0 0;padding-left:1.1em;font-size:14.5px;line-height:1.75}.pro .src{font-size:12px;color:var(--mute);margin:8px 0 0;line-height:1.7}
+@media(hover:hover){.btn,.chip,.rowbtn,.pl{transition:transform .15s,box-shadow .15s,background-color .15s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(11,31,58,.5)}.rowbtn:hover,.pl:hover{background:var(--accbg)}}
+#gate{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#0B1F3A 0%,#12325E 60%,#1A4C8C 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#gate[hidden]{display:none}
+#gate .gbox{width:100%;max-width:360px;text-align:center}
+#gate img{width:76px;height:76px;border-radius:12px;border:1px solid rgba(230,205,146,.5)}
+#gate h2{font:700 26px/1.3 var(--serif);letter-spacing:.1em;margin:14px 0 4px}
+#gate .gsub{color:#E6CD92;font-size:12px;letter-spacing:.18em;margin:0}
+#gate .gtxt{font-size:15px;line-height:1.8;margin:22px 0 14px;color:rgba(255,255,255,.92)}
+#gate input{width:100%;min-height:56px;border-radius:12px;border:1px solid rgba(230,205,146,.6);background:#fff;color:#0B1F3A;font:700 24px var(--sans);letter-spacing:.3em;text-align:center;padding:8px 12px}
+#gate button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#E6CD92,#B8975A);color:#0B1F3A;font:700 17px var(--sans);letter-spacing:.12em;cursor:pointer}
+#gate .gmsg{min-height:1.6em;color:#FFB4A0;font-size:14px;margin:10px 0 0}
+#gate .gfoot{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.75);margin:18px 0 0}
+#gate .gfoot a{color:#E6CD92}
+body.gated{overflow:hidden}
+</style>
+</head>
+<body data-tab="list">
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTtl"><div class="gbox"><img src="kfj-logo.png" alt="KFJドローンスクールのロゴ" width="76" height="76"><h2 id="gateTtl">点検報告書</h2><p class="gsub">KFJ ドローンスクール</p><p class="gtxt">KFJドローンスクールの受講生のための、点検報告書をつくる道具です。<br>講習でお伝えした合言葉を入れてください（はじめの1回だけです）。</p><input id="gateIn" type="password" inputmode="numeric" autocomplete="off" aria-label="合言葉"><button type="button" id="gateGo">開く</button><p class="gmsg" id="gateMsg" role="alert"></p><p class="gfoot">合言葉は、KFJドローンスクールの受講生（限定変更コース以外のコースを受講中・修了した方）にだけお伝えしています。受講生の方で分からないときは、お問い合わせフォームからお知らせください。<br><a href="https://droneschool.kofuji.co.jp/contact/" target="_blank" rel="noopener">お問い合わせフォームを開く</a></p></div></div>
+<header class="top"><div class="row">
+<div class="brand"><img class="kfjlogo" src="kfj-logo.png" alt="KFJドローンスクールのロゴ" width="44" height="44"><div><small>KFJ ドローンスクール 受講生限定</small><h1>点検報告書</h1></div></div>
+<div class="side"><div class="ac" id="hdr"></div><a class="gear" href="#setup" aria-label="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a></div>
+</div></header>
+
+<main>
+<div id="warn"></div>
+<section class="view" id="v-list"></section>
+<section class="view" id="v-info"></section>
+<section class="view" id="v-photos"></section>
+<section class="view" id="v-edit"></section>
+<section class="view" id="v-out"></section>
+<section class="view" id="v-setup"></section>
+</main>
+
+<nav class="tabs" id="tabs">
+<a href="#list" data-v="list"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>報告書</a>
+<a href="#info" data-v="info"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>概要</a>
+<a href="#photos" data-v="photos"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>写真</a>
+<a href="#out" data-v="out"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>書き出し</a>
+</nav>
+
+<dialog id="dlg"><div class="dh" id="dlgH" tabindex="-1"></div><div class="db" id="dlgB"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="phIn" accept="image/*" multiple hidden>
+<input type="file" id="ph2In" accept="image/*" hidden>
+<input type="file" id="covIn" accept="image/*" hidden>
+<input type="file" id="logoIn" accept="image/*" hidden>
+<input type="file" id="bkIn" accept=".json,application/json" hidden>
+
+<script>
+{
+/* ========== 種類ごとの決まり ========== */
+const KINDS={
+ solar:{name:"太陽光パネル",title:"太陽光発電設備\nドローン点検報告書",code:"PV",siteLbl:"発電所・設備",infoLbl:"設備の概要",infoPh:"例：出力 49.5kW／パネル 132枚／低圧連系",wherePh:"例：アレイB・12番ストリング・3枚目",
+  items:["ホットスポット（セルの発熱）","クラスタの発熱","パネル全体が高温","ストリング全体が高温","ガラスの割れ","汚れ（鳥のふん・砂ぼこり）","草や木の影","架台・固定金具","配線・接続箱","その他"],
+  acts:["清掃する","除草する","電気工事店が測定して確かめる","I-V測定で確かめる","メーカー・施工会社に確認する","近づく人を制限する","次回の点検で比べる"],
+  tpl:{"ホットスポット（セルの発熱）":"セル1枚が周りより高温（温度差 約○℃）。可視の写真では、目立つ汚れ・割れは見られない。","クラスタの発熱":"モジュールの約3分の1が周りより高温。バイパスダイオードの作動が疑われる。","パネル全体が高温":"モジュール全体が周りより高温。発電していない疑いがある。","ストリング全体が高温":"ストリング全体が周りより高温。発電が止まっている疑いがある。","ガラスの割れ":"ガラスに割れがある。雨水が入ると絶縁の低下につながるおそれがある。","汚れ（鳥のふん・砂ぼこり）":"鳥のふん・砂ぼこりによる汚れがあり、汚れの所が周りより高温。","草や木の影":"雑草（樹木）の影がパネルにかかっている。","架台・固定金具":"架台・固定金具にさび・ゆるみとみられる所がある。","配線・接続箱":"配線のたるみ・被覆の傷みとみられる所がある。"},
+  notDone:"I-V測定・絶縁抵抗の測定などの電気の試験は行っていません。",
+  notes:["赤外線の写真でわかるのは、パネルの表面の温度です。交換などの最終の判断は、電気の測定で確かめてから行ってください。","熱の写り方は、日射・天気・まわりの反射・撮影の角度や距離で変わります。条件によっては写らない異常もあります。","温度差は、異常のある所の温度と、同じ条件の異常のないパネル（平常部）の温度との差です。"]},
+ wall:{name:"外壁",title:"外壁\nドローン点検報告書",code:"GW",siteLbl:"建物",infoLbl:"建物の概要",infoPh:"例：RC造 7階建て／タイル張り／2014年竣工",wherePh:"例：南面 7階 パラペットの下",
+  items:["ひび割れ","浮き（の疑い）","はく落・欠け","白華（白い汚れ）","さび汁","シーリングの傷み","汚れ・コケ","補修跡","その他"],
+  acts:["打診で確かめる","落下防止の措置をとる","下に人が入らないようにする","補修の方法を決める","資格のある調査者が確認する","次回の点検で比べる"],
+  tpl:{"ひび割れ":"幅 約○mm・長さ 約○cmのひび割れがある。","浮き（の疑い）":"赤外線の写真で、周りと温度のちがう範囲がある。浮きの疑いがあり、打診で確かめる必要がある。","はく落・欠け":"タイル（モルタル）が○枚はがれ落ちている。まわりにも浮きのおそれがある。","白華（白い汚れ）":"目地から白い汚れ（白華）が出ている。中に水が入っている疑いがある。","さび汁":"ひび割れからさび汁が出ている。中の鉄筋がさびている疑いがある。","シーリングの傷み":"シーリングに切れ・はがれがある。","汚れ・コケ":"汚れ・コケがある。","補修跡":"補修の跡がある。まわりに新しい傷みは見られない。"},
+  notDone:"打診・手の届く範囲の調査は行っていません（行ったときは、その範囲を書きます）。",
+  notes:["ドローンの写真は、外から見える範囲の記録です。浮きなどは打診などで確かめてください。","赤外線の写真の見え方は、日射・天気・まわりの反射・撮影の角度や距離で変わります。条件によっては写らない浮きもあります。","この報告書だけで、建築基準法第12条の定期報告の外壁調査とすることはできません。定期報告に使うときは、外壁調査の資格のある人（一級建築士・二級建築士・特定建築物調査員など）が、打診なども合わせて判断し、提出先の様式に合わせてください。"]},
+ roof:{name:"屋根",title:"屋根\nドローン点検報告書",code:"RF",siteLbl:"建物",infoLbl:"屋根の概要",infoPh:"例：金属屋根（折板）／倉庫 2階建て",wherePh:"例：北面 棟から2列目",
+  items:["屋根材の割れ・ずれ","棟板金の浮き・釘の浮き","さび・塗装のはがれ","継ぎ目・ボルトのゆるみ","雨どいの詰まり・外れ","シーリングの切れ","コケ・汚れ","屋根の上の設備","屋根全体","その他"],
+  acts:["屋根の工事の会社に相談する","近くで確認して固定する","清掃する","補修の方法を決める","次回の点検で比べる"],
+  tpl:{"屋根材の割れ・ずれ":"屋根材に割れ（ずれ）とみられる所がある。","棟板金の浮き・釘の浮き":"棟板金に浮き・釘の浮きとみられる所がある。強風で飛ぶおそれがある。","さび・塗装のはがれ":"屋根材に、さび・塗装のはがれとみられる所がある。","継ぎ目・ボルトのゆるみ":"継ぎ目（ボルト）に、ゆるみ・浮きとみられる所がある。","雨どいの詰まり・外れ":"雨どいに落ち葉・土の詰まりがある。","シーリングの切れ":"取り合いのシーリングに切れとみられる所がある。","コケ・汚れ":"コケ・色あせがある。","屋根の上の設備":"屋根の上の設備に、目で見える損傷は見られない。","屋根全体":"目で見える範囲では、屋根材の割れ・ずれ・さびは見られない。"},
+  notDone:"屋根に上っての確認・屋根裏の確認は行っていません。",
+  notes:["この報告書は、傷みの原因（災害か、年数による劣化か）や、保険が使えるかどうかを判断するものではありません。","補修するか・いつ直すかは、補修の会社の話を聞いてからお決めください。"]},
+ other:{name:"その他",title:"ドローン点検報告書",code:"IN",siteLbl:"点検の対象",infoLbl:"対象の概要",infoPh:"例：鉄塔 高さ30m",wherePh:"例：北側 上から2段目",
+  items:["損傷","変形","さび・腐食","汚れ","ゆるみ・外れ","その他"],
+  acts:["専門の会社が確認する","補修の方法を決める","次回の点検で比べる"],
+  tpl:{"損傷":"損傷とみられる所がある。","変形":"変形とみられる所がある。","さび・腐食":"さび・腐食とみられる所がある。","汚れ":"汚れがある。","ゆるみ・外れ":"ゆるみ・外れとみられる所がある。"},
+  notDone:"",notes:["ドローンの写真は、外から見える範囲の記録です。"]}
+};
+const COMMON_NOTE="この報告書は、点検した日の状態を、ドローンで撮った写真をもとにまとめたものです。写真に写らない所・見えない所の状態は含みません。";
+const NEXT_DEF="次の点検の時期は、ご依頼者と相談して決めます。同じ向き・同じ高さで撮り、今回の写真と比べます。";
+const SEV=[{k:"a",name:"至急",c:"#C62828",bg:"#FDECEA",def:"安全にかかわるおそれ、または傷みが急に進むおそれがあるもの。早めの確認と措置をおすすめします。"},
+ {k:"b",name:"早めに対応",c:"#D97706",bg:"#FFF3E0",def:"補修や詳しい確認が必要なもの。計画を立てて対応することをおすすめします。"},
+ {k:"c",name:"経過観察",c:"#1E63C6",bg:"#E8F0FC",def:"今すぐの対応は要らないもの。次の点検で変化を比べます。"},
+ {k:"n",name:"異常なし",c:"#2E7D4F",bg:"#E8F5EC",def:"目で見える範囲で異常が見られなかった所（記録のための写真）。"}];
+const SEVK={};SEV.forEach(s=>SEVK[s.k]=s);const UNSEV={k:"",name:"未判定",c:"#6B7587",bg:"#F0F2F5"};
+const METHODS=["可視カメラの撮影","赤外線カメラの撮影","地上からの目視","打診（人が別に行う）"];const mName=m=>m==="打診（併用）"?"打診（人が別に行う）":m;const mCover=m=>{m=mName(m);return /撮影$/.test(m)?"ドローンによる"+m:m};
+const PURPOSES=["定期点検","異常の確認","台風・大雨のあと","引き渡し前","修繕の前"];
+const WEATHERS=["晴れ","薄曇り","くもり","雨のあと"];
+const CAPS=["可視","赤外線","近景","別の向き"];
+const KEY="kfj-tenken-v1";
+const inClaude=!!(window.claude&&window.claude.use);
+
+/* ========== 保存 ========== */
+const blank=()=>({v:1,reports:[],cur:null,edit:null,me:{},prefs:{stamp:true,map:true,fname:true},lastBackup:0});
+let storeOk=true,S;
+try{const raw=localStorage.getItem(KEY);S=raw?Object.assign(blank(),JSON.parse(raw)):blank();localStorage.setItem(KEY+"-probe","1");localStorage.removeItem(KEY+"-probe")}catch(e){storeOk=false;S=S||blank()}
+S.prefs=Object.assign({stamp:true,map:true,fname:true},S.prefs||{});S.me=S.me||{};
+function save(){if(!storeOk)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOk=false;renderWarn()}}
+let saveT=0;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,250)}
+window.addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+/* 写真は IndexedDB に入れる */
+let dbP=null;
+function idb(){if(!dbP)dbP=new Promise((ok,ng)=>{try{const r=indexedDB.open("kfj-tenken-files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)}catch(e){ng(e)}});return dbP}
+async function fput(k,b){const d=await idb();return new Promise((ok,ng)=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(b,k);t.oncomplete=()=>ok();t.onerror=()=>ng(t.error);t.onabort=()=>ng(t.error)})}
+async function fget(k){if(!k)return null;const d=await idb();return new Promise((ok,ng)=>{const q=d.transaction("f").objectStore("f").get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ng(q.error)})}
+async function fdel(k){if(!k)return;const d=await idb();return new Promise(ok=>{const t=d.transaction("f","readwrite");t.objectStore("f").delete(k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}
+async function fkeys(){const d=await idb();return new Promise(ok=>{const q=d.transaction("f").objectStore("f").getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}
+const urls=new Map();
+async function furl(k){if(!k)return"";if(urls.has(k))return urls.get(k);const b=await fget(k);if(!b)return"";const u=URL.createObjectURL(b);urls.set(k,u);return u}
+function hydrate(root){(root||document).querySelectorAll("img[data-key]").forEach(async im=>{const u=await furl(im.dataset.key);if(u)im.src=u})}
+
+/* ========== 小道具 ========== */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const p2=n=>String(n).padStart(2,"0");
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())};
+const hm=t=>{const d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes())};
+const dtl=t=>t?ymd(t)+"T"+hm(t):"";
+const fromDtl=s=>{if(!s)return NaN;const[a,b]=s.split("T");const[y,m,d]=a.split("-").map(Number);const[h,mi]=(b||"0:0").split(":").map(Number);return new Date(y,m-1,d,h,mi).getTime()};
+const today=()=>ymd(Date.now());
+const WD="日月火水木金土";
+function jdate(s){if(!s)return"";const[y,m,d]=s.split("-").map(Number);if(!y)return"";const dt=new Date(y,m-1,d);return `${y}年${m}月${d}日（${WD[dt.getDay()]}）`}
+const jdt=t=>{if(!t||!isFinite(t))return"";const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${hm(t)}`};
+const noStr=i=>"No."+p2(i);
+const num=v=>{if(v===""||v==null)return NaN;return parseFloat(String(v).replace(/[^\d.\-]/g,""))};
+const cur=()=>S.reports.find(r=>r.id===S.cur)||null;
+const curPh=()=>{const r=cur();return r?r.photos.find(p=>p.id===S.edit)||null:null};
+function touch(r){r.updated=Date.now();saveSoon()}
+function stats(r){const c={a:0,b:0,c:0,n:0,"":0};r.photos.forEach(p=>c[p.sev||""]++);return{n:r.photos.length,a:c.a,b:c.b,c:c.c,ok:c.n,un:c[""],abn:c.a+c.b+c.c}}
+const sevTag=k=>{const s=SEVK[k];return s?`<span class="sev ${k}">${s.name}</span>`:`<span class="sev u">未判定</span>`};
+function tdiff(p){const a=num(p.tHi),b=num(p.tLo);return isFinite(a)&&isFinite(b)?Math.round((a-b)*10)/10:null}
+function tLine(p){const a=num(p.tHi),b=num(p.tLo);const s=[];if(isFinite(a))s.push(`異常部 ${a}℃`);if(isFinite(b))s.push(`平常部 ${b}℃`);const d=tdiff(p);if(d!=null)s.push(`温度差 ${d>0?"+":""}${d}℃`);return s.join("／")}
+const hasLL=p=>p.lat!=null&&p.lat!==""&&isFinite(+p.lat)&&p.lon!=null&&p.lon!==""&&isFinite(+p.lon);
+function toast(t,ms){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),ms||2600)}
+function dlg(title,html){$("#dlgH").textContent=title;$("#dlgB").innerHTML=html;const d=$("#dlg");if(!d.open)d.showModal();$("#dlgH").focus()}
+function dlgClose(){const d=$("#dlg");if(d.open)d.close()}
+function ask(title,msg,okLabel,danger){return new Promise(res=>{dlg(title,`<p style="margin:0 0 6px">${msg}</p><div class="btns"><button class="btn ${danger?"danger":"pri"}" id="askOk">${esc(okLabel)}</button><button class="btn" id="askNo">やめる</button></div>`);$("#askOk").onclick=()=>{dlgClose();res(true)};$("#askNo").onclick=()=>{dlgClose();res(false)};$("#dlg").onclose=()=>res(false)})}
+
+/* ========== 写真を読む（撮影日時・位置・高さ） ========== */
+function exifOf(buf){const r={};let v;try{v=new DataView(buf)}catch(e){return r}
+ if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return r;let o=2;
+ try{while(o+4<v.byteLength){const m=v.getUint16(o);if((m&0xFF00)!==0xFF00)break;const len=v.getUint16(o+2);if(m===0xFFE1&&o+10<v.byteLength&&v.getUint32(o+4)===0x45786966){parseTiff(v,o+10,r)}if(m===0xFFDA)break;o+=2+len}}catch(e){}
+ try{const txt=new TextDecoder("latin1").decode(new Uint8Array(buf,0,Math.min(buf.byteLength,262144)));const m=txt.match(/RelativeAltitude(?:="|>)\s*([+-]?\d+(?:\.\d+)?)/);if(m)r.alt=Math.round(+m[1]*10)/10}catch(e){}
+ return r}
+function parseTiff(v,t,r){const le=v.getUint16(t)===0x4949;const u16=o=>v.getUint16(o,le),u32=o=>v.getUint32(o,le);const N=v.byteLength;
+ const ifd=(off,cb)=>{if(!off||t+off+2>N)return;const n=u16(t+off);for(let i=0;i<n&&i<400;i++){const e=t+off+2+i*12;if(e+12>N)return;cb(u16(e),u16(e+2),u32(e+4),e+8)}};
+ const str=(cnt,vo)=>{const p=cnt>4?t+u32(vo):vo;let s="";for(let i=0;i<cnt&&p+i<N;i++){const c=v.getUint8(p+i);if(!c)break;s+=String.fromCharCode(c)}return s};
+ const rat=(vo,cnt)=>{const p=t+u32(vo);const a=[];for(let i=0;i<cnt;i++){if(p+i*8+8>N)break;const n=u32(p+i*8),d=u32(p+i*8+4);a.push(d?n/d:0)}return a};
+ let exifOff=0,gpsOff=0,dt0="";
+ ifd(u32(t+4),(tag,type,cnt,vo)=>{if(tag===0x8769)exifOff=u32(vo);if(tag===0x8825)gpsOff=u32(vo);if(tag===0x0132)dt0=str(cnt,vo)});
+ let dt="";ifd(exifOff,(tag,type,cnt,vo)=>{if(tag===0x9003)dt=str(cnt,vo)});
+ const m=(dt||dt0).match(/(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d)/);if(m)r.t=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime();
+ if(gpsOff){let la,lo,laR="N",loR="E";ifd(gpsOff,(tag,type,cnt,vo)=>{if(tag===1)laR=String.fromCharCode(v.getUint8(vo));if(tag===2)la=rat(vo,3);if(tag===3)loR=String.fromCharCode(v.getUint8(vo));if(tag===4)lo=rat(vo,3)});
+  if(la&&lo&&la.length===3&&lo.length===3){const d=a=>a[0]+a[1]/60+a[2]/3600;let a=d(la),b=d(lo);if(laR==="S")a=-a;if(loR==="W")b=-b;if(Math.abs(a)>0.01&&Math.abs(b)>0.01){r.lat=Math.round(a*1e6)/1e6;r.lon=Math.round(b*1e6)/1e6}}}}
+function decodeImg(blob){return new Promise((ok,ng)=>{const u=URL.createObjectURL(blob);const im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),2000)};im.onerror=()=>{URL.revokeObjectURL(u);ng(new Error("img"))};im.src=u})}
+/* 写真の向き（EXIF の Orientation）を当てて読む。使えない端末では <img> で読む（今のブラウザは <img> でも向きを当てる） */
+async function decodeOriented(blob){if(window.createImageBitmap){try{return await createImageBitmap(blob,{imageOrientation:"from-image"})}catch(e){}}return decodeImg(blob)}
+function toJpeg(im,max,q){const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;const s=Math.min(1,max/Math.max(W,H));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);return new Promise((ok,ng)=>c.toBlob(b=>{const w=c.width,h=c.height;c.width=c.height=0;b?ok({blob:b,w,h}):ng(new Error("jpeg"))},"image/jpeg",q))}
+/* 写真を縮めて（長い辺 2000px）しまう。向きは写真の記録どおりに直す */
+async function ingest(blob,name,lastMod){let buf=null;try{buf=await blob.arrayBuffer()}catch(e){}const ex=buf?exifOf(buf):{};buf=null;
+ const im=await decodeOriented(blob);const big=await toJpeg(im,2000,.86);const th=await toJpeg(im,400,.8);if(im.close)im.close();
+ const key="p"+uid();await fput(key,big.blob);await fput(key+"_t",th.blob);
+ return{key,w:big.w,h:big.h,name:name||"",t:ex.t||lastMod||Date.now(),tSrc:ex.t?"exif":"file",lat:ex.lat,lon:ex.lon,alt:ex.alt}}
+const newPhoto=(g)=>({id:uid(),key:g.key,w:g.w,h:g.h,name:g.name,t:g.t,tSrc:g.tSrc,lat:g.lat==null?"":g.lat,lon:g.lon==null?"":g.lon,alt:g.alt==null?"":g.alt,key2:null,w2:0,h2:0,name2:"",cap1:"",cap2:"",where:"",item:"",sev:"",find:"",act:"",tHi:"",tLo:""});
+/* DJI の赤外線（…_T.JPG）と可視（…_W/_V/_Z.JPG）を1組にする */
+function pairKey(n){const m=/^(.*)_([TWVZS])\.(jpe?g)$/i.exec(n||"");return m?{stem:m[1],kind:m[2].toUpperCase()}:null}
+
+async function addPhotos(files){const r=cur();if(!r||!files.length)return;const pg=$("#phProg");const arr=[...files];let done=0,bad=0;const got=[];
+ for(const f of arr){if(pg)pg.textContent=`写真を読んでいます… ${done+1} / ${arr.length}`;try{got.push(await ingest(f,f.name,f.lastModified))}catch(e){bad++}done++}
+ // 組にする
+ const used=new Set();const byStem={};got.forEach((g,i)=>{const k=pairKey(g.name);if(k){(byStem[k.stem]=byStem[k.stem]||{})[k.kind]=i}});
+ const entries=[];
+ got.forEach((g,i)=>{if(used.has(i))return;const k=pairKey(g.name);if(k&&byStem[k.stem]){const grp=byStem[k.stem];const ti=grp.T,vi=grp.W!=null?grp.W:grp.V!=null?grp.V:grp.Z;if(ti!=null&&vi!=null&&!used.has(ti)&&!used.has(vi)){const v=got[vi],t=got[ti];const p=newPhoto(v);p.key2=t.key;p.w2=t.w;p.h2=t.h;p.name2=t.name;p.cap1="可視";p.cap2="赤外線";used.add(ti);used.add(vi);entries.push(p);return}}
+  used.add(i);entries.push(newPhoto(g))});
+ entries.sort((a,b)=>(a.t||0)-(b.t||0));r.photos.push(...entries);
+ if(!r.date&&entries[0]&&entries[0].tSrc==="exif")r.date=ymd(entries[0].t);
+ touch(r);save();if(pg)pg.textContent=bad?`${bad}枚は読めませんでした（HEIC などの形式は、JPEG にしてから選んでください）`:"";
+ toast(`${entries.length}件 入れました`);if(cur()===r&&curView()==="photos")R.photos()}
+
+/* ========== 画面 ========== */
+const VIEWS=["list","info","photos","edit","out","setup"];const TABOF={edit:"photos",setup:"list"};
+const curView=()=>{const v=(location.hash||"#list").slice(1);return VIEWS.includes(v)?v:"list"};
+function route(){let v=curView();if(v!=="list"&&v!=="setup"&&!cur()){v="list";history.replaceState(null,"","#list")}if(v==="edit"&&!curPh()){v="photos";history.replaceState(null,"","#photos")}
+ VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===(TABOF[v]||v)));document.body.dataset.tab=TABOF[v]||v;R[v]();renderHdr();renderWarn();window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+function renderHdr(){const r=cur();$("#hdr").innerHTML=r?`<span>${esc(KINDS[r.kind].name)}</span><b>${esc(r.site||"名前なし")}</b>`:""}
+function renderWarn(){$("#warn").innerHTML=storeOk?"":`<div class="note warn" style="margin-bottom:16px"><b>この画面では記録が残りません。</b>プライベートブラウズを切るか、ほかのブラウザで開いてください。</div>`}
+const R={};
+
+R.list=function(){const el=$("#v-list");const rs=S.reports;
+ let h=`<div class="card"><h2>点検報告書をつくる</h2><p class="lead">点検の写真を選び、場所・項目・所見・異常の程度を入れると、お客様に出せる形の報告書（PDF）になります。</p><p class="foot" style="margin-top:2px">表紙／総まとめ／点検の範囲と条件／撮影位置の図／結果の一覧表／写真と所見／まとめとおすすめの対応</p><div class="btns"><button class="btn pri" data-act="newR">新しい報告書</button>${rs.some(r=>r.sample)?"":`<button class="btn" data-act="sample">見本で試す</button>`}</div></div>`;
+ if(rs.length){h+=`<div class="card"><h2>報告書の一覧<small>${rs.length}件</small></h2><ul class="list">${rs.map(r=>{const st=stats(r);return `<li><button class="rowbtn" data-act="openR" data-id="${r.id}"><span class="d">${esc(r.site||"（点検の対象の名前がまだです）")}</span><span class="m">${esc(KINDS[r.kind].name)}・${esc(r.date?jdate(r.date):"点検日なし")}・写真${r.photos.length}件${r.sample?"・見本":""}${r.id===S.cur?"・作業中":""}</span><span class="r">${st.abn}<small>異常（件）</small></span></button><div class="rowops"><button class="btn sm ghost" data-act="copyR" data-id="${r.id}">次回用に複製</button><button class="btn sm ghost" data-act="bkOne" data-id="${r.id}">この報告書だけ書き出す</button><button class="btn sm ghost danger" data-act="delR" data-id="${r.id}">消す</button></div></li>`}).join("")}</ul></div>`}
+ h+=`<div class="card"><h2>記録の置き場所</h2><p class="foot" style="margin-top:0">報告書と写真は、このスマホのブラウザの中だけにあり、どこにも送られません。ホーム画面に追加して使うと消えにくくなります。機種を変える前や、ブラウザのデータを消す前に、バックアップを書き出してください。</p><div class="btns"><a class="btn" href="#setup">会社の情報・バックアップ</a></div></div>`;
+ el.innerHTML=h};
+
+function fld(k,label,o){o=o||{};const r=cur();const v=r[k]==null?"":r[k];const id="f_"+k;
+ const ctl=o.ta?`<textarea id="${id}" data-r="${k}" rows="${o.rows||3}" placeholder="${esc(o.ph||"")}">${esc(v)}</textarea>`:`<input id="${id}" type="${o.type||"text"}" data-r="${k}" value="${esc(v)}" placeholder="${esc(o.ph||"")}"${o.im?` inputmode="${o.im}"`:""}>`;
+ return `<label class="lbl" for="${id}">${label}${o.req&&!v?"<b>未入力</b>":""}</label>${ctl}${o.hint?`<p class="foot">${o.hint}</p>`:""}`}
+function chipsR(k,list,multi){const r=cur();return `<div class="chips">${list.map(v=>`<button type="button" class="chip" data-act="${multi?"togR":"setR"}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${multi?(r[k]||[]).includes(v):r[k]===v}">${esc(v)}</button>`).join("")}</div>`}
+
+R.info=function(){const el=$("#v-info");const r=cur();const K=KINDS[r.kind];const ir=(r.method||[]).includes("赤外線カメラの撮影");
+ el.innerHTML=`${r.sample?`<div class="note" style="margin-bottom:16px">これは<b>見本</b>です。中身はすべて架空です。直して試してもかまいません。</div>`:""}
+ <div class="card"><h2>表紙</h2>
+ <label class="lbl" for="f_kind">点検の種類</label><select id="f_kind" data-act2="kind">${Object.keys(KINDS).map(k=>`<option value="${k}"${k===r.kind?" selected":""}>${KINDS[k].name}</option>`).join("")}</select>
+ ${fld("title","報告書の題名（2行まで。改行で分けます）",{ta:1,rows:2})}
+ <div class="grid2"><div>${fld("no","報告書番号")}</div><div>${fld("ver","版",{ph:"第1版"})}</div></div>
+ <div class="grid2"><div>${fld("client","提出先",{req:1,ph:"例：○○株式会社"})}</div><div><label class="lbl" for="f_hon">敬称</label><select id="f_hon" data-r="hon">${["御中","様","なし"].map(x=>`<option${r.hon===x?" selected":""}>${x}</option>`).join("")}</select></div></div>
+ ${fld("site",K.siteLbl+"の名前",{req:1,ph:"例：○○第1発電所／○○ビル"})}
+ ${fld("addr","所在地",{ph:"例：大阪府○○市○○町1-2-3"})}
+ ${fld("issued","提出日",{type:"date"})}
+ <span class="lbl">表紙の写真（全景）</span><div class="cov">${r.cover?`<img data-key="${r.cover}_t" alt="表紙の写真">`:""}<button class="btn sm" data-act="pickCover">${r.cover?"変える":"選ぶ"}</button>${r.cover?`<button class="btn sm ghost danger" data-act="rmCover">外す</button>`:""}</div><p class="foot">表紙の帯に、上下を切って大きく入れます。無くてもかまいません。</p>
+ </div>
+ <div class="card"><h2>点検の範囲と条件</h2>
+ ${fld("siteInfo",K.infoLbl,{ph:K.infoPh})}
+ ${fld("purpose","点検の目的")}${chipsR("purpose",PURPOSES)}
+ ${fld("scope","点検の範囲",{ta:1,rows:2,ph:"例：屋根の全面と、南面・西面の外壁"})}
+ <div class="grid3"><div>${fld("date","点検日",{type:"date",req:1})}</div><div>${fld("t1","始め",{type:"time"})}</div><div>${fld("t2","終わり",{type:"time"})}</div></div>
+ ${fld("weather","天気")}${chipsR("weather",WEATHERS)}
+ <div class="grid3"><div>${fld("temp","気温（℃）",{im:"decimal"})}</div><div>${fld("wind","風速（m/s）",{im:"decimal"})}</div>${r.kind==="solar"?`<div>${fld("sun","日射（W/m²）",{im:"decimal",ph:"例：850"})}</div>`:""}</div>
+ <span class="lbl">点検の方法</span>${chipsR("method",METHODS,1)}
+ <div class="grid2"><div>${fld("ac","機体",{ph:"例：DJI Mavic 3T"})}</div><div>${fld("cam","カメラ",{ph:ir?"例：赤外線 640×512＋可視":"例：可視 2000万画素"})}</div></div>
+ ${fld("alt","飛行の高さ・撮影の距離",{ph:"例：対地 約30m（機体の表示の高さ）／壁から約10m"})}
+ <div class="grid2"><div>${fld("pilot","操縦者")}</div><div>${fld("lead","点検責任者",{req:1})}</div></div>
+ ${fld("checker","報告書の確認者")}
+ ${fld("permit","飛行の許可・承認",{ph:"例：国空航第○○号（包括）・立入管理をして飛行／不要"})}
+ ${fld("notDone","行っていない調査・試験",{ta:1,rows:2,hint:"「何をして、何をしていないか」を分けて書くと、誤解されにくくなります。"})}
+ </div>
+ <div class="card"><h2>結論とまとめ</h2>
+ ${fld("conclusion","結論（1行が1つの項目になります）",{ta:1,rows:6,req:stats(r).n>0})}
+ <div class="btns" style="margin-top:8px"><button class="btn sm" data-act="draft">写真の所見から下書きを作る</button></div>
+ ${fld("next","次回の点検",{ta:1,rows:2})}
+ ${fld("notes","注意書き（1行が1つの項目になります）",{ta:1,rows:4})}
+ <div class="btns" style="margin-top:8px"><button class="btn sm ghost" data-act="resetNotes">注意書きを初めの文に戻す</button></div>
+ <details class="more"><summary>異常の程度の説明を変える</summary><p class="foot">報告書の「点検の範囲と条件」のページに表で入ります。</p>${SEV.map(s=>`<label class="lbl" for="sd_${s.k}">${sevTag(s.k)}</label><textarea id="sd_${s.k}" rows="2" data-sd="${s.k}">${esc((r.sevDesc&&r.sevDesc[s.k])||s.def)}</textarea>`).join("")}</details>
+ </div>
+ <div class="btns"><a class="btn pri" href="#photos">写真へ</a></div>`;hydrate(el)};
+
+R.photos=function(){const el=$("#v-photos");const r=cur();const st=stats(r);
+ el.innerHTML=`<div class="card"><h2>写真<small>${st.n}件・異常 ${st.abn}件</small></h2>
+ <button class="btn pri wide" data-act="addPh" style="min-height:64px">写真を選ぶ（何枚でも）</button>
+ <div class="prog" id="phProg"></div>
+ <p class="foot">撮影日時・位置・高さは、写真の記録から自動で入れます（スマホによっては位置が消えていることがあります）。DJI の赤外線（_T）と可視（_W・_V）は1組にします。</p></div>
+ ${st.n?`<div class="card"><ul class="list">${r.photos.map((p,i)=>{const miss=[];if(!p.sev)miss.push("程度");if(!p.where)miss.push("場所");if(p.sev&&p.sev!=="n"&&!p.find)miss.push("所見");
+  return `<li><button class="pl" data-act="openPh" data-id="${p.id}"><img data-key="${p.key}_t" alt=""><span><span class="t"><i>${noStr(i+1)}</i>${sevTag(p.sev)}${p.key2?`<span class="sev u">2枚</span>`:""}</span><span class="w">${esc([p.where,p.item].filter(Boolean).join("・")||"（場所・項目がまだです）")}</span><span class="f">${esc(p.find||"")}</span>${miss.length?`<span class="miss">未入力：${miss.join("・")}</span>`:""}</span></button></li>`}).join("")}</ul></div>`:`<div class="card"><p class="empty">まだ写真がありません。<br>点検で撮った写真を選んでください。</p></div>`}
+ ${st.n?`<div class="btns"><a class="btn pri" href="#out">書き出しへ</a></div>`:""}`;hydrate(el)};
+
+/* ========== 判定の目安（スマホの中だけで赤外線の写真を調べる。写真は外へ送らない） ========== */
+const DIAG_SRC="IEA PVPS T13-10:2018";
+const DIAG_RULES=[["太陽光（赤外線）","熱いセルと、まわりのふつうのセルとの温度差が 10℃未満＝異常なし（資料では「普通は問題ない」）、10〜20℃＝経過観察（資料では「定期の赤外線点検で注意して見る」）、20℃超＝早めに対応（資料では「モジュールを交換すべき」）。この区分は、セルの発熱（ホットスポット・汚れ・割れ・影など）にだけ当てはめる。モジュールやストリング全体が熱いときは「配線を確かめる」、セルのかたまり（バイパスダイオード）のときは「働き続けているなら交換」と、資料のとおりに書き、区分は出さない。出典：IEA PVPS「Review on Infrared and Electroluminescence Imaging for PV Field Applications」（T13-10:2018）2.3.4（pp.49–50）。撮影の条件は日射 600W/m² 超・雲なし・弱い風・安定した気温（同 2.2.2、p.35）。写真の色から読んだ温度差は、まわりとの差の参考の値。"],
+ ["外壁（赤外線）","温度のちがう範囲を「浮きの疑い」として示すだけで、程度は決めない。浮きは打診で確かめる（国土交通省「定期報告制度における赤外線調査（無人航空機による赤外線調査を含む）による外壁調査ガイドライン」令和4年）。"],
+ ["可視の写真・屋根など","公的な段階の基準がないため、アプリは程度を出さない。点検の項目に合う所見と対応の文の候補だけを出す。"]];
+const DIAG_NOTE="判定の目安は、アプリが写真の色と目盛り（または入れた温度）から自動で出したもので、最後の判定は点検者が確かめて決めます（この報告書の「点検者の判定」）。電気設備の安全・故障の有無や、建築基準法第12条の定期報告の判定ではありません。";
+const DIAG_FIX=JSON.stringify(DIAG_RULES)+DIAG_NOTE+"判定の目安アプリの目安点検者の判定未判定以上写真の色から読んだ参考の値まわりとの差区分";
+const LVR={n:0,c:1,b:2,a:3};
+/* 太陽光で、セル1枚の温度差の区分を当てはめない項目（1＝モジュール・ストリング全体、2＝クラスタ、3＝セル以外） */
+const SOLAR_PAT={"パネル全体が高温":1,"ストリング全体が高温":1,"クラスタの発熱":2,"架台・固定金具":3,"配線・接続箱":3};
+const isTname=n=>/_T\.jpe?g$/i.test(n||"");
+const irMethod=r=>(r.method||[]).includes("赤外線カメラの撮影");
+function irKeyOf(p){if(p.key2&&(p.cap2==="赤外線"||isTname(p.name2)))return p.key2;if(p.cap1==="赤外線"||isTname(p.name))return p.key;return null}
+/* 日射の値：数字だけ（単位 W/m² は付いていてもよい）。ほかの文字がまじると NaN */
+const sunNum=v=>{const t=String(v==null?"":v).normalize("NFKC").trim().replace(/\s*W\s*\/\s*m(?:²|2)\s*$/i,"");return /^\d+(\.\d+)?$/.test(t)?Number(t):NaN};
+const fmtT=v=>(v>0?"+":"")+(Math.round(v*10)/10)+"℃";
+
+/* 写真の色→温度。目盛り（色の帯）を探し、帯の色の並びで温度に直す */
+const irD=(a,b)=>{const r=a[0]-b[0],g=a[1]-b[1],c=a[2]-b[2];return r*r+g*g+c*c};
+const irPx=(d,w,x,y)=>{const i=(y*w+x)*4;return [d[i],d[i+1],d[i+2]]};
+function irFindBar(d,w,h){const runs=[];
+ for(let x=1;x<w-1;x++){let st=-1;
+  const close=y=>{if(st<0)return;const len=y-st;if(len>h*0.3){const top=irPx(d,w,x,st),bot=irPx(d,w,x,y-1);const bins=new Set();for(let yy=st;yy<y;yy+=2){const c=irPx(d,w,x,yy);bins.add((c[0]>>6)+","+(c[1]>>6)+","+(c[2]>>6))}if(irD(top,bot)>130*130&&bins.size>=5)runs.push({x,y0:st,y1:y-1,len,bins:bins.size})}st=-1};
+  for(let y=1;y<h;y++){const c=irPx(d,w,x,y);const ok=irD(c,irPx(d,w,x-1,y))<400&&irD(c,irPx(d,w,x+1,y))<400&&irD(c,irPx(d,w,x,y-1))<3000;if(ok){if(st<0)st=y}else close(y)}
+  close(h)}
+ if(!runs.length)return null;runs.sort((a,b)=>a.x-b.x);const groups=[];let g=[runs[0]];
+ for(let i=1;i<runs.length;i++){const a=runs[i-1],b=runs[i];if(b.x<=a.x+1&&Math.abs(b.y0-a.y0)<8&&Math.abs(b.y1-a.y1)<8)g.push(b);else{groups.push(g);g=[b]}}groups.push(g);
+ const ok=groups.filter(g=>{const cx=(g[0].x+g[g.length-1].x)/2;return g.length>=3&&g.length<w*0.12&&(cx>w*0.6||cx<w*0.3)});if(!ok.length)return null;
+ ok.sort((a,b)=>b[0].len*b[0].bins-a[0].len*a[0].bins);const gg=ok[0],mid=gg[Math.floor(gg.length/2)];
+ const y0=Math.max(...gg.map(c=>c.y0))+1,y1=Math.min(...gg.map(c=>c.y1))-1;const pal=[];for(let y=y0;y<=y1;y++)pal.push(irPx(d,w,mid.x,y));
+ return {x0:gg[0].x,x1:gg[gg.length-1].x,y0,y1,pal}}
+/* hi・lo は目盛りの上と下の数字。帯がない写真は明るさで比べる（温度は出さない） */
+function irPrepare(img,hi,lo){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;const W=Math.min(400,iw),H=Math.max(1,Math.round(ih*W/iw));
+ const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,W,H);const d=g.getImageData(0,0,W,H).data;c.width=c.height=0;
+ const bar=irFindBar(d,W,H);const T=new Float32Array(W*H).fill(NaN),top=new Uint8Array(W*H);
+ if(!bar){for(let i=0;i<W*H;i++)T[i]=(d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114)/2.55;return {ok:true,rel:true,W,H,T,top,hi:100,lo:0,bar:null}}
+ if(!(isFinite(hi)&&isFinite(lo)&&hi!==lo))return {ok:true,need:true,W,H,bar};
+ /* 帯の色 pal は上→下の順。上の数字 hi を上端（k=0）、下の数字 lo を下端（k=n-1）に当てるので、hi<lo（上下が逆の目盛り）でも同じ式で読める。熱い側の端は hotEnd で選ぶ */
+ const P0=bar.pal,stp=Math.max(1,Math.ceil(P0.length/64)),P=P0.filter((_,i)=>i%stp===0),n=P.length;const hotEnd=hi>lo?k=>k<=1:k=>k>=n-2;
+ const xa=bar.x0-Math.round(W*0.07),xb=bar.x1+Math.round(W*0.03);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x>=xa&&x<=xb)continue;const cc=irPx(d,W,x,y);let bi=-1,bd=1e9;for(let k=0;k<n;k++){const dd=irD(cc,P[k]);if(dd<bd){bd=dd;bi=k}}if(bd<1600){T[y*W+x]=hi-(hi-lo)*bi/(n-1);if(hotEnd(bi))top[y*W+x]=1}}
+ let good=0;for(let i=0;i<T.length;i++)if(T[i]===T[i])good++;
+ if(good<W*H*0.25)return {ok:false,W,H,bar};
+ return {ok:true,W,H,T,top,bar,hi,lo}}
+function irRing(M,x,y,r1,r2){const {W,H,T}=M;const v=[];for(let k=0;k<48;k++){const a=k/48*Math.PI*2;for(const rr of [r1,(r1+r2)/2,r2]){const xx=Math.round(x+Math.cos(a)*rr),yy=Math.round(y+Math.sin(a)*rr);if(xx<0||yy<0||xx>=W||yy>=H)continue;const t=T[yy*W+xx];if(t===t)v.push(t)}}
+ if(v.length<40)return null;v.sort((a,b)=>a-b);return {med:v[Math.floor(v.length/2)],q1:v[Math.floor(v.length*.25)],q3:v[Math.floor(v.length*.75)]}}
+function irProbe(M,fx,fy){const {W,H,T,top}=M;const x=fx*W,y=fy*H,r=Math.max(3,W*(M.tap?0.02:0.012));let best=-1e9,bx=Math.round(x),by=Math.round(y);
+ for(let yy=Math.max(0,Math.round(y-r));yy<=Math.min(H-1,Math.round(y+r));yy++)for(let xx=Math.max(0,Math.round(x-r));xx<=Math.min(W-1,Math.round(x+r));xx++){const t=T[yy*W+xx];if(t===t&&t>best){best=t;bx=xx;by=yy}}
+ if(best<-1e8)return null;const rg=irRing(M,bx,by,W*0.05,W*0.10);const ref=rg?rg.med:NaN;const span=Math.abs(M.hi-M.lo);
+ return {x:bx/W,y:by/H,tHot:Math.round(best*10)/10,tRef:Math.round(ref*10)/10,dT:Math.round((best-ref)*10)/10,sat:!!top[by*W+bx]||(!M.rel&&best>=Math.max(M.hi,M.lo)-span*0.03),mix:!rg||(rg.q3-rg.q1)>span*0.2}}
+/* 候補を選ぶときは、まわりの四分位の幅が目盛りの幅の12%以下の所だけ（きびしめ）。選んだ所を比べられるかは20%で見る（ゆるめ） */
+function irSpots(M,k){const {W,H,T}=M;const step=Math.max(2,Math.round(W/160)),r1=W*0.05,r2=W*0.10;const cand=[];
+ for(let y=Math.round(r2);y<H-r2;y+=step)for(let x=Math.round(r2);x<W-r2;x+=step){const t=T[y*W+x];if(t!==t)continue;const st=irRing(M,x,y,r1,r2);if(!st||st.q3-st.q1>Math.abs(M.hi-M.lo)*0.12)continue;const ex=t-st.q3;if(ex>0)cand.push({x,y,ex})}
+ cand.sort((a,b)=>b.ex-a.ex);const out=[];
+ for(const c of cand){if(out.some(o=>Math.hypot(o.x*W-c.x,o.y*H-c.y)<W*0.08))continue;
+  let hl=0,vl=0;const tc=T[c.y*W+c.x];for(let s=-12;s<=12;s++){const a=T[c.y*W+Math.min(W-1,Math.max(0,c.x+s*step))],b=T[Math.min(H-1,Math.max(0,c.y+s*step))*W+c.x];if(a===a&&Math.abs(a-tc)<1)hl++;if(b===b&&Math.abs(b-tc)<1)vl++}
+  if(hl>=20||vl>=20)continue;const pr=irProbe(M,c.x/W,c.y/H);if(pr)out.push(pr);if(out.length>=(k||3))break}
+ return out}
+const IRM=new Map(),IRIMG=new Map();
+async function irImg(key){if(IRIMG.has(key))return IRIMG.get(key);const bl=await fget(key);if(!bl)return null;const im=await decodeImg(bl);while(IRIMG.size>=3)IRIMG.delete(IRIMG.keys().next().value);IRIMG.set(key,im);return im}
+async function irModel(p){const I=p.ir;const mk=I.key+"|"+I.hi+"|"+I.lo;if(IRM.has(mk))return IRM.get(mk);const im=await irImg(I.key);if(!im)return null;const M=irPrepare(im,num(I.hi),num(I.lo));IRM.clear();IRM.set(mk,M);return M}
+const irSpot=p=>{const I=p.ir;if(!I)return null;if(I.pick===-1)return I.man||null;return (I.spots||[])[I.pick||0]||null};
+
+/* 目安を出す（温度差は、入れた温度を先に使う） */
+function diagOf(r,p){const o={lv:null,dT:null,from:"",sat:false,why:[],cause:"",act:"",warn:[],msg:""};const sp=irSpot(p);
+ let dT=tdiff(p);if(dT!=null)o.from="in";else if(sp&&p.ir&&!p.ir.rel&&isFinite(sp.dT)&&!sp.mix){dT=sp.dT;o.from="ph";o.sat=!!sp.sat}
+ if(dT==null&&sp&&p.ir&&!p.ir.rel&&sp.mix&&!(r.kind==="solar"&&SOLAR_PAT[p.item])){o.msg="選んだ所のまわりの温度がそろっていない（ほかの部材や背景が入っている）ため、温度差の目安を出せません。熱い所の近くの別の所を押すか、カメラの解析ソフトで読んだ温度を下の「温度」に入れてください。";if(r.kind!=="solar")o.msg+="（外壁は、浮きを打診で確かめます）";return o}
+ o.dT=dT;
+ if(r.kind==="solar"){
+  if(r.sun==null||String(r.sun).trim()==="")o.warn.push("日射の値が入っていません。資料の条件（日射 600W/m² 超・雲なし・弱い風・安定した気温）で撮ったか確かめてください。");
+  else if(!isFinite(sunNum(r.sun)))o.warn.push("日射の値が数字ではありません。「点検の範囲と条件」の日射を直してください（例：850）。");
+  else if(sunNum(r.sun)<=600)o.warn.push(`日射が ${r.sun}W/m² で、資料の条件（600W/m² 超）に届いていないため、温度差が小さく出ているかもしれません。`);
+  if(["薄曇り","くもり","雨のあと"].includes(r.weather))o.warn.push(`資料の条件は晴れ・弱い風です（この点検は「${r.weather}」）。温度差が小さく出ることがあります。`);
+  const PAT=SOLAR_PAT;
+  if(PAT[p.item]){o.pat=1;
+   if(PAT[p.item]===1){o.msg=`「${p.item}」は、セル1枚の温度差の区分を当てはめません。モジュールやストリング全体が熱いのは、つながっていない（発電していない）疑いがあり、資料では配線を確かめるとしています（IEA PVPS T13-10:2018 2.3.4）。`;o.cause="モジュール・ストリングがつながっていない、配線・接続・パワーコンディショナの不具合など";o.act="電気工事店が配線・接続を確かめる"}
+   else if(PAT[p.item]===2){o.msg="セルのかたまり（クラスタ）が熱いのは、バイパスダイオードが働いているしるしのことがあります。働き続けているなら、資料ではモジュールを交換すべきとしています（IEA PVPS T13-10:2018 2.3.4）。1枚の写真では働き続けているか分からないため、区分は出しません。";o.cause="バイパスダイオードの作動（セルの不良・影・汚れなど）";o.act="電気工事店がバイパスダイオードの作動を確かめる（働き続けているなら、交換を前提に相談する）"}
+   else{o.msg=`「${p.item}」は、セルの温度差の区分を当てはめません。見た目と、必要なら電気の測定で確かめてください。`;o.act=""}
+   if(dT!=null)o.msg=`温度差 ${fmtT(dT)}${o.sat?"以上":""}（${o.from==="ph"?"写真の色から読んだ参考の値。":""}セル1枚の温度差ではありません）。`+o.msg;
+   return o}
+  if(dT==null){o.msg=p.ir&&p.ir.rel?"この写真には温度の目盛りが写っていないため、温度差を出せません。カメラの解析ソフトで読んだ温度を、下の「温度」に入れると目安が出ます。":"温度差が分からないため、目安はまだ出せません。写真の目盛りの数字を入れるか、下の「温度」に入れてください。";return o}
+  let lv=dT<10?"n":dT<=20?"c":"b";
+  o.why.push(dT<=0?"まわりより熱くない。":`まわりより ${fmtT(dT).slice(1)}${o.sat?"以上":""} 熱い（${dT<10?"10℃未満":dT<=20?"10〜20℃":"20℃超"}）。`);
+  if(o.sat&&lv==="n"&&dT>0){o.undet=true;o.msg=`温度差は少なくとも ${Math.round(dT*10)/10}℃ ですが、熱い所の色が目盛りの上限に届いていて、本当の温度差は分かりません。このため区分は出せません（判定できない）。`;o.cause="";o.act="目盛りの幅を広げて撮り直すか、カメラの解析ソフトで温度を読んで、下の「温度」に入れる";return o}
+  if(o.sat&&lv==="c"){o.atLeast=true;o.why.push("熱い所の色が目盛りの上限に届いていて、本当の温度差はもっと大きいかもしれない。実際は、もう一つ上の区分かもしれない。")}
+  if(!p.item)o.why.push("点検の項目が選ばれていないため、セルの発熱として目安を出しています。");
+  o.lv=lv;
+  const C={"ホットスポット（セルの発熱）":"セルの割れ・はんだの不良、汚れ（鳥のふん）、影など","クラスタの発熱":"バイパスダイオードの作動（セルの不良・影・汚れなど）","パネル全体が高温":"モジュールが発電していない疑い（配線・接続の不具合など）","ストリング全体が高温":"ストリングが発電していない疑い（配線・接続・パワーコンディショナの不具合など）","汚れ（鳥のふん・砂ぼこり）":"汚れ","草や木の影":"影"};
+  o.cause=(C[p.item]||"セルの割れ・ホットスポット、汚れ（鳥のふん）、影など")+"。可視の写真で、汚れ・割れ・影がないか確かめる。";
+  o.act=lv==="n"?"次回の点検で比べる":lv==="c"?"次回も赤外線で撮り直して、同じ所の温度差を比べる（可視の写真と並べて、原因も確かめる）":"交換を前提に、電気工事店・施工会社に相談する（交換の前に、測定で確かめる）";
+  if(o.atLeast)o.act+="。目盛りの幅を広げて撮り直すか、カメラの解析ソフトで温度を読む（20℃を超えていれば、資料ではモジュールの交換をすすめている）";
+  if(o.from==="ph")o.warn.push("温度は写真の色から読んだ参考の値で、まわりの平均との差です。資料の区分は、熱いセルと、まわりのふつうのセルとの差です。最後は、カメラの解析ソフトで読んだ温度を下の「温度」に入れて確かめてください（入れると、そちらを使います）。");
+ }else if(r.kind==="wall"){o.msg=p.ir&&p.ir.rel&&dT==null?"まわりより明るく写った所に丸を付けました（明るさで比べただけで、温度のちがいかどうかは分かりません）。カメラの解析ソフトで温度を確かめ、浮きは打診で確かめてください。":sp||dT!=null?"まわりと温度のちがう所があります。浮きの疑いとして、打診で確かめてください。程度は、打診のあとで点検者が決めます。":"外壁の赤外線の写真では、アプリは程度を決めません。浮きは打診で確かめます。";o.cause="タイル・モルタルの浮き（下地との間のすき間）、日当たり・反射のちがいなど";o.act="打診で確かめる"}
+ else o.msg="この種類の点検には、温度差で程度を決める公的な基準がないため、アプリは程度を出しません。";
+ return o}
+function diagLine(r,p){if(!p.diagUse)return"";const d=diagOf(r,p);const who="点検者の判定："+(p.sev?SEVK[p.sev].name:"未判定");
+ if(d.lv)return `${SEVK[d.lv].name}${d.atLeast?"以上":""}（アプリの目安。温度差 ${fmtT(d.dT)}${d.sat?"以上":""}${d.from==="ph"?"・写真の色から読んだ参考の値（まわりとの差）":""}。${DIAG_SRC} の区分）\n${who}`;
+ return d.msg?d.msg+"\n"+who:""}
+
+function diagPro(r,p){const d=diagOf(r,p);let h="";
+ if(d.lv){h+=`<div class="pro"><div class="row1">${sevTag(d.lv)}<b>${d.atLeast?"以上の":""}目安</b><small>自動の目安です。最後は点検者が決めます</small></div><ul>${d.why.length?`<li><b>理由：</b>${esc(d.why.join(""))}</li>`:""}<li><b>考えられる原因：</b>${esc(d.cause)}</li><li><b>おすすめの対応：</b>${esc(d.act)}</li></ul>${d.warn.map(w=>`<p class="dwarn">${esc(w)}</p>`).join("")}<p class="src">区分の決め方（太陽光）：${esc(DIAG_RULES[0][1])}</p></div>`}
+ else if(d.msg)h+=`<div class="pro"><p style="margin:0">${esc(d.msg)}</p>${d.warn.map(w=>`<p class="dwarn">${esc(w)}</p>`).join("")}${d.act?`<p class="src">おすすめの対応：${esc(d.act)}${r.kind==="wall"?"。"+esc(DIAG_RULES[1][1]):""}</p>`:""}</div>`;
+ const can=d.lv||(r.kind==="solar"&&(d.pat||(d.undet&&d.act)))||(r.kind==="wall"&&((irSpot(p)&&p.ir&&!p.ir.rel&&!irSpot(p).mix)||d.dT!=null));
+ if(can)h+=`<div class="btns"><button class="btn pri" data-act="diagUse">この目安を使う</button><button class="btn" data-act="diagOff">使わない</button></div><p class="foot">${p.diagUse===true?"<b>使っています。</b>PDF の写真の所に「判定の目安」と点検者の判定が入ります。":p.diagUse===false?"「使わない」にしました。PDF には目安は入りません。":"「使う」を押すと、異常の程度と、所見・おすすめの対応の空いている所に入ります（あとで直せます）。"}電気設備の安全や故障の有無、建築基準法12条の定期報告の判定はしません。</p>`;
+ return h}
+function diagHtml(r,p,busy){const ik=irKeyOf(p);let h=`<h2>判定の目安<small>アプリが写真から出した候補</small></h2>`;
+ if(!ik){if(tdiff(p)==null){h+=`<p class="foot" style="margin-top:0">可視の写真だけのときは、アプリは異常の程度を出しません（ひび・さび・汚れなどを、写真から当てになるほど見分けられないため）。点検の項目を選ぶと、所見と対応の文の候補が出ます。</p>`;if(irMethod(r)||r.kind==="solar"||r.kind==="wall")h+=`<div class="btns"><button class="btn sm" data-act="irAs">この写真を赤外線の写真として調べる</button></div>`;return h}
+  return h+`<div id="diagPro">${diagPro(r,p)}</div>`}
+ if(busy)return h+`<p class="foot" style="margin-top:0">写真を調べています…（スマホの中だけで調べます。写真は外へ送りません）</p>`;
+ const I=p.ir||{};const sp=I.spots||[];
+ h+=`<div class="irw" data-act="irTap"><img data-key="${ik}" alt="赤外線の写真">${sp.map((s,i)=>`<span class="mk${I.pick===i?" on":""}" style="left:${(s.x*100).toFixed(1)}%;top:${(s.y*100).toFixed(1)}%">${i+1}</span>`).join("")}${I.man?`<span class="mk man${I.pick===-1?" on":""}" style="left:${(I.man.x*100).toFixed(1)}%;top:${(I.man.y*100).toFixed(1)}%">押</span>`:""}</div>`;
+ h+=`<div class="chips" style="margin-top:6px"><button class="chip" data-act="irNot">赤外線の写真ではない</button></div>`;
+ if(I.fail)h+=`<p class="dwarn">この写真は調べられませんでした。温度は、カメラの解析ソフトで読んで下の「温度」に入れてください。</p>`;
+ else if(I.rel)h+=`<p class="foot">温度の目盛り（色の帯）が写っていない写真です。まわりより明るい所に丸を付けました（明るさで比べただけで、温度ではありません）。温度は、カメラの解析ソフトで読んで、下の「温度」に入れてください。</p>`;
+ else{h+=`<p class="foot">丸は「まわりより熱い所」の候補です。違うときは、写真の正しい所を押すと、そこを測り直します。</p><span class="lbl">写真の温度の目盛り（色の帯の数字）</span><canvas id="irBarC" class="irbar" aria-hidden="true"></canvas><div class="grid2"><div><label class="lbl" for="ir_hi" style="margin-top:0">上の数字（℃）</label><input id="ir_hi" type="text" inputmode="decimal" data-ir="hi" value="${esc(I.hi)}"></div><div><label class="lbl" for="ir_lo" style="margin-top:0">下の数字（℃）</label><input id="ir_lo" type="text" inputmode="decimal" data-ir="lo" value="${esc(I.lo)}"></div></div>`;
+  if(I.need)h+=`<p class="dwarn">目盛りの上と下の数字を入れると、温度と温度差を出します。</p>`;
+  else{const rows=sp.map((s,i)=>({s,lab:String(i+1),i}));if(I.man)rows.push({s:I.man,lab:"押した所",i:-1});
+   if(rows.length)h+=`<table class="mt"><tr><th>候補</th><th>熱い所</th><th>まわり</th><th>温度差</th></tr>${rows.map(o=>`<tr class="${I.pick===o.i?"on":""}" data-act="irPick" data-i="${o.i}"><td>${esc(o.lab)}${I.pick===o.i?" ✓":""}</td><td>${o.s.tHot}℃${o.s.sat?"以上":""}</td><td>${isFinite(o.s.tRef)?o.s.tRef+"℃":"—"}</td><td>${o.s.mix?"比べられない":isFinite(o.s.dT)?fmtT(o.s.dT):"—"}</td></tr>`).join("")}</table><p class="foot">表の行を押すと、その候補を選びます。</p>`;
+   else h+=`<p class="foot">まわりより熱い所は見つかりませんでした。気になる所があれば、写真を押してください。</p>`;
+   const cs=irSpot(p);if(cs&&cs.sat)h+=`<p class="dwarn">選んだ所の色が目盛りの上限（${esc(I.hi)}℃）に届いています。本当の温度はもっと高く、温度差ももっと大きいかもしれません（温度差が 10℃未満に読めるときは、区分は判定できません）。目盛りの幅を広げて撮った写真か、カメラの解析ソフトの温度で確かめてください。</p>`}}
+ return h+`<div id="diagPro">${diagPro(r,p)}</div>`}
+const IRV=4;
+async function diagRun(){const r=cur(),p=curPh();const box=$("#diagCard");if(!box||!r||!p)return;let ik=irKeyOf(p);
+ /* 説明の付いていない写真に温度の目盛り（色の帯）があれば、赤外線の写真として調べる */
+ if(!ik&&p.irChk!==IRV&&(irMethod(r)||r.kind==="solar"||r.kind==="wall")){p.irChk=IRV;const cands=[[p.key,"cap1"],[p.key2,"cap2"]].filter(([k,c])=>k&&!p[c]);for(const [k,c] of cands){try{const im=await irImg(k);if(!im)continue;const M=irPrepare(im,NaN,NaN);if(M.bar){p[c]="赤外線";if(c==="cap2"&&!p.cap1)p.cap1="可視";touch(r);break}}catch(e){}}if(curPh()!==p)return;if(irKeyOf(p)){R.edit();return}}
+ if(ik){if(!p.ir||p.ir.key!==ik||p.ir.v!==IRV)p.ir={key:ik,v:IRV,hi:(p.ir&&p.ir.hi)||r.irHi||"",lo:(p.ir&&p.ir.lo)||r.irLo||"",spots:[],pick:0,man:null};
+  const I=p.ir;
+  if(!I.done){box.innerHTML=diagHtml(r,p,true);try{const M=await irModel(p);if(!M||!M.ok){I.fail=!M||!M.ok;I.spots=[]}else{I.fail=false;I.rel=!!M.rel;I.need=!!M.need;I.bar=M.bar?[M.bar.x0/M.W,M.bar.x1/M.W,M.bar.y0/M.H,M.bar.y1/M.H]:null;I.spots=M.need?[]:irSpots(M,3);if(I.pick>=I.spots.length)I.pick=I.spots.length?0:(I.man?-1:0);if(I.man&&!M.need){const pr=irProbe(M,I.man.x,I.man.y);I.man=pr}}}catch(e){I.fail=true}I.done=true;touch(r);if(curPh()!==p||!$("#diagCard"))return}}
+ diagPaint()}
+function diagPaint(){const r=cur(),p=curPh();const box=$("#diagCard");if(!box||!p)return;box.innerHTML=diagHtml(r,p);hydrate(box);irBarDraw(p)}
+async function irBarDraw(p){const c=$("#irBarC");const I=p.ir;if(!c||!I||!I.bar)return;const im=await irImg(I.key);if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight;
+ const sx=Math.max(0,I.bar[0]-0.16)*iw,ex=Math.min(1,I.bar[1]+0.05)*iw,sy=Math.max(0,I.bar[2]-0.08)*ih,ey=Math.min(1,I.bar[3]+0.08)*ih;const h=150,w=Math.max(40,Math.round(h*(ex-sx)/(ey-sy)));c.width=w*2;c.height=h*2;c.style.width=w+"px";c.style.height=h+"px";c.getContext("2d").drawImage(im,sx,sy,ex-sx,ey-sy,0,0,w*2,h*2)}
+
+function whereSugg(r,p){const s=[];r.photos.slice().reverse().forEach(x=>{if(x!==p&&x.where&&!s.includes(x.where))s.push(x.where)});return s.slice(0,6)}
+R.edit=function(){const el=$("#v-edit");const r=cur();const p=curPh();const K=KINDS[r.kind];const i=r.photos.indexOf(p);const n=r.photos.length;const ir=(r.method||[]).includes("赤外線カメラの撮影")||!!p.key2||!!irKeyOf(p);
+ const items=K.items;const sug=whereSugg(r,p);
+ el.innerHTML=`<div class="navrow"><button class="btn sm" data-act="goPh" data-d="-1"${i<=0?" disabled":""}>‹ 前</button><b>${noStr(i+1)} <small style="font:500 13px var(--sans);color:var(--mute)">/ ${n}</small></b><button class="btn sm" data-act="goPh" data-d="1"${i>=n-1?" disabled":""}>次 ›</button></div>
+ <div class="card">
+ ${p.key2?`<div class="pair"><figure style="margin:0"><img class="hero" data-key="${p.key}" alt="写真1"></figure><figure style="margin:0"><img class="hero" data-key="${p.key2}" alt="写真2"></figure></div>`:`<img class="hero" data-key="${p.key}" alt="点検の写真">`}
+ <div><span class="lbl" style="margin-top:4px">${p.key2?"写真1の説明":"写真の説明"}</span><div class="chips">${CAPS.map(c=>`<button class="chip" data-act="cap" data-n="1" data-v="${c}" aria-pressed="${p.cap1===c}">${c}</button>`).join("")}</div></div>
+ ${p.key2?`<div><span class="lbl" style="margin-top:4px">写真2の説明</span><div class="chips">${CAPS.map(c=>`<button class="chip" data-act="cap" data-n="2" data-v="${c}" aria-pressed="${p.cap2===c}">${c}</button>`).join("")}</div></div>`:""}</div>
+ <div class="btns"><button class="btn sm" data-act="addPh2">${p.key2?"写真2を変える":"2枚目を並べる（赤外線・近景など）"}</button>${p.key2?`<button class="btn sm ghost danger" data-act="rmPh2">写真2を外す</button>`:""}</div>
+ </div>
+ <div class="card" id="diagCard">${diagHtml(r,p,true)}</div>
+ <div class="card"><h2>場所と項目</h2>
+ <label class="lbl" for="p_where">場所${p.where?"":"<b>未入力</b>"}</label><input id="p_where" type="text" data-p="where" value="${esc(p.where)}" placeholder="${esc(K.wherePh)}">
+ ${sug.length?`<div class="chips">${sug.map(s=>`<button class="chip add" data-act="where" data-v="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
+ <span class="lbl">点検の項目（異常の種類）</span><div class="chips">${items.map(x=>`<button class="chip" data-act="item" data-v="${esc(x)}" aria-pressed="${p.item===x}">${esc(x)}</button>`).join("")}</div>
+ <input type="text" data-p="item" id="p_item" value="${esc(p.item)}" placeholder="自由に書けます" style="margin-top:8px" aria-label="点検の項目">
+ <span class="lbl">異常の程度${p.sev?"":"<b>未入力</b>"}</span><div class="sevs">${SEV.map(s=>`<button data-act="sev" data-v="${s.k}" aria-pressed="${p.sev===s.k}">${s.name}</button>`).join("")}</div>
+ <p class="foot" id="sevDesc">${esc(p.sev?((r.sevDesc&&r.sevDesc[p.sev])||SEVK[p.sev].def):"至急・早めに対応・経過観察・異常なしから選びます。")}</p>
+ </div>
+ <div class="card"><h2>所見とおすすめの対応</h2>
+ <label class="lbl" for="p_find">所見${p.sev&&p.sev!=="n"&&!p.find?"<b>未入力</b>":""}</label><textarea id="p_find" data-p="find" rows="4" placeholder="見えたこと・考えられる原因を書きます">${esc(p.find)}</textarea>
+ ${K.tpl[p.item]?`<div class="chips"><button class="chip add" data-act="tpl">＋ 文の例を入れる：${esc(p.item)}</button></div>`:""}
+ <label class="lbl" for="p_act">おすすめの対応</label><textarea id="p_act" data-p="act" rows="3" placeholder="だれが・いつまでに・何をするか">${esc(p.act)}</textarea>
+ <div class="chips">${K.acts.map(a=>`<button class="chip add" data-act="addAct" data-v="${esc(a)}">＋ ${esc(a)}</button>`).join("")}</div>
+ ${ir?`<span class="lbl">温度（赤外線の写真から）</span><div class="grid2"><div><label class="lbl" for="p_tHi" style="margin-top:0">異常な所（℃）</label><input id="p_tHi" type="text" inputmode="decimal" data-p="tHi" value="${esc(p.tHi)}" placeholder="異常部 ℃" aria-label="異常部の温度"></div><div><label class="lbl" for="p_tLo" style="margin-top:0">ふつうの所・比べる所（℃）</label><input id="p_tLo" type="text" inputmode="decimal" data-p="tLo" value="${esc(p.tLo)}" placeholder="平常部 ℃" aria-label="平常部の温度"></div></div><div class="dif" id="tdif">${esc(tdiff(p)!=null?"温度差 "+(tdiff(p)>0?"+":"")+tdiff(p)+"℃":"")}</div>`:""}
+ </div>
+ <div class="card"><h2>撮影の記録</h2>
+ <label class="lbl" for="p_t">撮影日時</label><input id="p_t" type="datetime-local" data-p="t" value="${dtl(p.t)}">
+ <p class="foot">${p.tSrc==="exif"?"写真の記録から入れました。":"写真に記録がなかったため、ファイルの日時を入れました。違うときは直してください。"}</p>
+ <div class="grid3"><div><label class="lbl" for="p_alt">高さ（m）</label><input id="p_alt" type="text" inputmode="decimal" data-p="alt" value="${esc(p.alt)}"></div><div><label class="lbl" for="p_lat">緯度</label><input id="p_lat" type="text" inputmode="decimal" data-p="lat" value="${esc(p.lat)}"></div><div><label class="lbl" for="p_lon">経度</label><input id="p_lon" type="text" inputmode="decimal" data-p="lon" value="${esc(p.lon)}"></div></div>
+ <p class="foot">位置は機体の位置（目安）です。報告書の「撮影位置の図」に使います。お客様に位置を出したくないときは消してください。${p.name?"<br>ファイル："+esc(p.name)+(p.name2?"／"+esc(p.name2):""):""}</p>
+ </div>
+ <div class="btns"><button class="btn" data-act="movePh" data-d="-1"${i<=0?" disabled":""}>順番を前へ</button><button class="btn" data-act="movePh" data-d="1"${i>=n-1?" disabled":""}>順番を後ろへ</button></div>
+ <div class="btns"><a class="btn pri" href="#photos">一覧へ戻る</a>${i<n-1?`<button class="btn pri" data-act="goPh" data-d="1">次の写真へ</button>`:""}</div>
+ <div class="btns"><button class="btn danger" data-act="delPh">この写真を消す</button></div>`;hydrate(el);diagRun()};
+
+function issues(r){const L=[];const go=(t,h)=>L.push({t,h});
+ if(!r.site)go("点検の対象の名前","#info");if(!r.client)go("提出先","#info");if(!r.date)go("点検日","#info");if(!r.lead)go("点検責任者","#info");
+ if(!r.photos.length)go("写真","#photos");
+ r.photos.forEach((p,i)=>{const m=[];if(!p.sev)m.push("程度");if(!p.where)m.push("場所");if(p.sev&&p.sev!=="n"&&!p.find)m.push("所見");if(m.length)L.push({t:`${noStr(i+1)} の${m.join("・")}`,h:"#edit",id:p.id})});
+ if(r.photos.length&&!r.conclusion)go("結論","#info");
+ return L}
+R.out=function(){const el=$("#v-out");const r=cur();const L=issues(r);const geo=r.photos.filter(hasLL).length;const st=stats(r);
+ el.innerHTML=`<div class="card"><h2>出す前の確認</h2>${L.length?`<ul class="chk">${L.slice(0,12).map(x=>`<li><span>${esc(x.t)} がまだです</span>${x.id?`<button class="btn sm ghost" data-act="openPh" data-id="${x.id}">入れる</button>`:`<a class="btn sm ghost" href="${x.h}">入れる</a>`}</li>`).join("")}${L.length>12?`<li>ほかに ${L.length-12}件</li>`:""}</ul><p class="foot">まだでも PDF は作れます。空いている所は「—」になります。</p>`:`<p style="margin:0" class="dif">そろっています。</p>`}<p class="foot">人の顔・車のナンバー・となりの家の中などが写った写真は、使う前に加工するか、使わないでください。</p></div>
+ <div class="card"><h2>PDF にする<small>A4 縦</small></h2>
+ <label class="check"><input type="checkbox" data-pref="stamp"${S.prefs.stamp?" checked":""}>表紙に印の欄（承認・確認・作成）を入れる</label>
+ <label class="check"><input type="checkbox" data-pref="map"${S.prefs.map?" checked":""}${geo?"":" disabled"}>撮影位置の図を入れる（${geo?`位置のある写真 ${geo}件。国土地理院の写真の地図を読みます`:"位置のある写真がありません"}）</label>
+ <label class="check"><input type="checkbox" data-pref="fname"${S.prefs.fname?" checked":""}>写真のファイル名を入れる</label>
+ ${canShare()?`<label class="check"><input type="checkbox" id="xShare">作ったあと、メールや LINE などで送る画面を出す</label>`:""}
+ <div class="btns"><button class="btn" data-act="preview">画面で見る</button><button class="btn pri" data-act="pdf">PDF を作る</button></div>
+ <div class="prog" id="xProg"></div>
+ <details class="more"><summary>ほかの形で書き出す</summary><p class="foot">一覧表を Excel で開ける形（CSV）で書き出します。お客様から一覧の表を求められたときに使います。</p><div class="btns"><button class="btn sm" data-act="csv">一覧を CSV で書き出す</button></div></details>
+ </div>
+ <div class="prev" id="prev"></div>`};
+
+R.setup=function(){const el=$("#v-setup");const me=S.me;const f=(k,l,o)=>{o=o||{};return `<label class="lbl" for="m_${k}">${l}</label><input id="m_${k}" type="${o.type||"text"}" data-me="${k}" value="${esc(me[k]||"")}" placeholder="${esc(o.ph||"")}">`};
+ el.innerHTML=`<div class="card"><h2>報告書に入れる自分の会社</h2><p class="foot" style="margin-top:0">表紙の「点検・報告」と、最後のページの「作成」に入ります。1回入れると、どの報告書にも使います。</p>
+ ${f("co","会社・屋号",{ph:"例：○○ドローン点検"})}${f("dept","部署（任意）")}${f("addr","住所",{ph:"例：〒000-0000 ○○県○○市…"})}
+ <div class="grid2"><div>${f("tel","電話",{type:"tel"})}</div><div>${f("mail","メール",{type:"email"})}</div></div>
+ ${f("person","作成者の名前",{ph:"新しい報告書の点検責任者・操縦者にも入ります"})}${f("qual","資格（任意）",{ph:"例：一等無人航空機操縦士"})}
+ <div class="grid2"><div>${f("ac","いつも使う機体（任意）")}</div><div>${f("cam","いつも使うカメラ（任意）")}</div></div>
+ <span class="lbl">会社のロゴ（任意）</span><div class="cov">${me.logo?`<img data-key="${me.logo}" alt="ロゴ" style="object-fit:contain;background:#fff">`:""}<button class="btn sm" data-act="pickLogo">${me.logo?"変える":"選ぶ"}</button>${me.logo?`<button class="btn sm ghost danger" data-act="rmLogo">外す</button>`:""}</div>
+ </div>
+ <div class="card"><h2>バックアップ</h2><p class="foot" style="margin-top:0">すべての報告書と写真を1つのファイルにします。別のスマホやパソコンで「読み込む」と、続きができます。${S.lastBackup?`<br>最後の書き出し：${esc(jdt(S.lastBackup))}`:""}</p>
+ <div class="btns"><button class="btn pri" data-act="bkAll">バックアップを書き出す</button><button class="btn" data-act="restore">読み込む</button></div><div class="prog" id="bkProg"></div></div>
+ <div class="card"><h2>この道具について</h2><p class="foot" style="margin-top:0">KFJドローンスクールの受講生のための道具です。登録・広告・料金はありません。<br>報告書と写真は、この端末のブラウザの中だけに保存され、KFJ のサーバーには送りません。<br>外から読むのは、文字の形（Google Fonts）と、「撮影位置の図」を入れるときの国土地理院の地図だけです。文字の形を読むときに、この端末の接続の情報（IP アドレスなど）が Google に伝わります。地図を読むときに、写真の位置のまわりの地図の区画が国土地理院に伝わります。<br>文字の形：Noto Sans JP・しっぽり明朝（SIL Open Font License 1.1）。地図：国土地理院 地理院タイル（https://maps.gsi.go.jp/development/ichiran.html）。<br>写真は報告書用に縮めて（長い辺 2000px）保存します。元の写真（赤外線の温度のデータを含む）は消さずに残してください。<br>地図の使い方は国土地理院のコンテンツ利用規約（gsi.go.jp）に従います。<br>報告書の中身（所見・判定）は、作った人が責任を持って確かめてください。</p>
+ <div class="btns"><button class="btn danger" data-act="wipe">すべて消す</button></div></div>
+ <div class="btns"><a class="btn" href="#list">報告書の一覧へ</a></div>`;hydrate(el)};
+
+/* ========== 操作 ========== */
+function newReport(kind){const K=KINDS[kind];const me=S.me||{};const d=today();const pre=K.code+"-"+d.replace(/-/g,"")+"-";let n=1;while(S.reports.some(r=>r.no===pre+p2(n)))n++;
+ const r={id:uid(),kind,created:Date.now(),updated:Date.now(),title:K.title,no:pre+p2(n),ver:"第1版",issued:d,client:"",hon:"御中",site:"",addr:"",siteInfo:"",purpose:"定期点検",scope:"",date:d,t1:"",t2:"",weather:"",temp:"",wind:"",sun:"",
+  method:kind==="solar"?["可視カメラの撮影","赤外線カメラの撮影"]:["可視カメラの撮影"],ac:me.ac||"",cam:me.cam||"",alt:"",pilot:me.person||"",lead:me.person||"",checker:"",permit:"",notDone:K.notDone,conclusion:"",next:NEXT_DEF,notes:[COMMON_NOTE].concat(K.notes).join("\n"),sevDesc:null,cover:null,cw:0,ch:0,photos:[]};
+ S.reports.unshift(r);S.cur=r.id;save();return r}
+function draftConclusion(r){const st=stats(r);const L=[];const ord=r.photos.map((p,i)=>({p,no:i+1})).filter(x=>"abc".includes(x.p.sev)&&x.p.sev).sort((a,b)=>"abc".indexOf(a.p.sev)-"abc".indexOf(b.p.sev)||a.no-b.no);
+ if(!st.abn)L.push(`写真${st.n}件の範囲では、対応が必要な異常は見られませんでした。`);
+ else L.push(`写真${st.n}件のうち、異常として記録したものは${st.abn}件です（至急 ${st.a}件・早めに対応 ${st.b}件・経過観察 ${st.c}件）。`);
+ const dact={a:"至急の確認と措置をおすすめします。",b:"早めの補修・確認をおすすめします。",c:"次回の点検で変化を比べます。"};
+ ord.filter(x=>x.p.sev!=="c").slice(0,5).forEach(x=>{const p=x.p;let s=`${p.where?p.where+"に、":""}${p.item||"異常"}があります（${noStr(x.no)}）。`;const a=(p.act||"").replace(/\n/g," ").trim();s+=a?a.replace(/[。．]?$/,"。"):dact[p.sev];L.push(s)});
+ const more=ord.filter(x=>x.p.sev!=="c").length-5;if(more>0)L.push(`ほかに ${more}件あります（一覧表をご覧ください）。`);
+ if(st.c)L.push(`経過観察の ${st.c}件（${ord.filter(x=>x.p.sev==="c").slice(0,6).map(x=>noStr(x.no)).join("・")}${st.c>6?" など":""}）は、次回の点検で変化を比べます。`);
+ return L.join("\n")}
+let pendCover=false,pendLogo=false;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;const r=cur();
+ if(a==="newR"){dlg("新しい報告書",`<p style="margin:0 0 12px">点検の種類を選んでください。題名・項目・注意書きが種類に合わせて入ります。</p><div class="kinds">${Object.keys(KINDS).map(k=>`<button data-act="mkR" data-k="${k}">${KINDS[k].name}<small>${esc(KINDS[k].items.slice(0,3).join("・"))} など</small></button>`).join("")}</div>`)}
+ else if(a==="mkR"){dlgClose();newReport(b.dataset.k);location.hash="#info";route()}
+ else if(a==="openR"){S.cur=b.dataset.id;save();location.hash="#photos";route()}
+ else if(a==="copyR"){const o=S.reports.find(x=>x.id===b.dataset.id);if(!o)return;const n=newReport(o.kind);const keep=["title","client","hon","site","addr","siteInfo","purpose","scope","ac","cam","alt","pilot","lead","checker","permit","notDone","next","notes","sevDesc","method"];keep.forEach(k=>n[k]=JSON.parse(JSON.stringify(o[k]==null?"":o[k])));if(!o.sample){}else{n.site=n.site}save();toast("次回用に複製しました（写真と所見は入っていません）");location.hash="#info";route()}
+ else if(a==="delR"){const o=S.reports.find(x=>x.id===b.dataset.id);if(!o)return;if(!await ask("報告書を消す",`「${esc(o.site||"名前なし")}」と、その写真 ${o.photos.length}件を、このスマホから消します。元に戻せません。`,"消す",true))return;await dropReport(o);toast("消しました");R.list();renderHdr()}
+ else if(a==="sample"){b.disabled=true;try{await loadSample()}catch(err){toast("見本を読めませんでした")}b.disabled=false}
+ else if(a==="setR"){r[b.dataset.k]=b.dataset.v;touch(r);const inp=$("#f_"+b.dataset.k);if(inp)inp.value=b.dataset.v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b))}
+ else if(a==="togR"){const k=b.dataset.k,v=b.dataset.v;r[k]=r[k]||[];const i=r[k].indexOf(v);if(i>=0)r[k].splice(i,1);else{r[k].push(v);r[k].sort((x,y)=>METHODS.indexOf(x)-METHODS.indexOf(y))}touch(r);b.setAttribute("aria-pressed",i<0)}
+ else if(a==="draft"){const t=draftConclusion(r);if(r.conclusion&&!await ask("下書きを作る","いま書いてある結論を、写真の所見から作った下書きに置きかえます。","置きかえる"))return;r.conclusion=t;touch(r);$("#f_conclusion").value=t;toast("下書きを入れました。読み直して直してください")}
+ else if(a==="resetNotes"){r.notes=[COMMON_NOTE].concat(KINDS[r.kind].notes).join("\n");touch(r);$("#f_notes").value=r.notes}
+ else if(a==="pickCover"){$("#covIn").click()}
+ else if(a==="rmCover"){r.cover=null;touch(r);R.info()}
+ else if(a==="pickLogo"){$("#logoIn").click()}
+ else if(a==="rmLogo"){S.me.logo=null;save();R.setup()}
+ else if(a==="addPh"){$("#phIn").click()}
+ else if(a==="openPh"){S.edit=b.dataset.id;save();location.hash="#edit";route()}
+ else if(a==="goPh"){const i=r.photos.indexOf(curPh())+(+b.dataset.d);if(r.photos[i]){S.edit=r.photos[i].id;save();R.edit();window.scrollTo(0,0)}}
+ else if(a==="movePh"){const p=curPh();const i=r.photos.indexOf(p),j=i+(+b.dataset.d);if(j<0||j>=r.photos.length)return;r.photos.splice(i,1);r.photos.splice(j,0,p);touch(r);R.edit();toast(`${noStr(j+1)} にしました`)}
+ else if(a==="delPh"){const p=curPh();if(!await ask("写真を消す","この写真と、入れた所見を消します。元に戻せません。","消す",true))return;const i=r.photos.indexOf(p);r.photos.splice(i,1);await dropKeys([p.key,p.key+"_t",p.key2,p.key2&&p.key2+"_t"]);touch(r);save();const nx=r.photos[Math.min(i,r.photos.length-1)];if(nx){S.edit=nx.id;R.edit()}else{location.hash="#photos"}}
+ else if(a==="addPh2"){$("#ph2In").click()}
+ else if(a==="rmPh2"){const p=curPh();await dropKeys([p.key2,p.key2+"_t"]);p.key2=null;p.name2="";p.cap2="";touch(r);R.edit()}
+ else if(a==="cap"){const p=curPh();const k="cap"+b.dataset.n;p[k]=p[k]===b.dataset.v?"":b.dataset.v;touch(r);b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===p[k]))}
+ else if(a==="irTap"){const p=curPh();if(!p||!p.ir||p.ir.rel||p.ir.need||p.ir.fail)return;const im=b.querySelector("img");const rc=im.getBoundingClientRect();const fx=(e.clientX-rc.left)/rc.width,fy=(e.clientY-rc.top)/rc.height;if(fx<0||fy<0||fx>1||fy>1)return;const M=await irModel(p);if(!M||!M.ok||M.need)return;let pr=null;M.tap=1;try{pr=irProbe(M,fx,fy)}finally{M.tap=0}if(!pr)return;p.ir.man=pr;p.ir.pick=-1;touch(r);diagPaint()}
+ else if(a==="irPick"){const p=curPh();p.ir.pick=+b.dataset.i;touch(r);diagPaint()}
+ else if(a==="irNot"){const p=curPh();if(p.ir&&p.ir.key===p.key2)p.cap2="";else p.cap1="";p.ir=null;p.diagUse=undefined;p.irChk=IRV;touch(r);R.edit()}
+ else if(a==="irAs"){const p=curPh();if(p.key2&&p.cap1!=="赤外線")p.cap2="赤外線";else p.cap1="赤外線";touch(r);R.edit()}
+ else if(a==="diagUse"){const p=curPh();const d=diagOf(r,p);if(d.lv)p.sev=d.lv;
+   if(!String(p.find||"").trim()){p.find=d.lv?(d.dT<=0?"まわりより高い所は見られない。":`まわりより ${fmtT(d.dT).slice(1)}${d.sat?"以上":""} 高い所がある。`)+(d.sat?"写真の目盛りの上限に届いているため、実際の温度差はもっと大きい可能性がある。":"")+(d.lv!=="n"?`考えられる原因は、${d.cause.replace(/。.*$/,"")}。可視の写真で、汚れ・割れ・影がないか確かめる必要がある。`:""):d.msg}if(!String(p.act||"").trim())p.act=d.act;p.diagUse=true;touch(r);R.edit();toast("目安を入れました。読み直して、違う所は直してください")}
+ else if(a==="diagOff"){const p=curPh();p.diagUse=false;touch(r);diagPaint()}
+ else if(a==="where"){const p=curPh();p.where=b.dataset.v;$("#p_where").value=p.where;touch(r)}
+ else if(a==="item"){const p=curPh();p.item=p.item===b.dataset.v?"":b.dataset.v;touch(r);R.edit()}
+ else if(a==="sev"){const p=curPh();p.sev=b.dataset.v;if(p.sev==="n"&&!p.act)p.act="";touch(r);b.parentNode.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));$("#sevDesc").textContent=(r.sevDesc&&r.sevDesc[p.sev])||SEVK[p.sev].def}
+ else if(a==="tpl"){const p=curPh();const t=KINDS[r.kind].tpl[p.item]||"";p.find=(p.find?p.find.replace(/\s*$/,"")+"\n":"")+t;touch(r);const ta=$("#p_find");ta.value=p.find;ta.focus();const k=p.find.indexOf("○");if(k>=0)ta.setSelectionRange(k,k+1)}
+ else if(a==="addAct"){const p=curPh();const v=b.dataset.v;p.act=p.act?p.act.replace(/[。\s]*$/,"")+"。"+v:v;touch(r);$("#p_act").value=p.act}
+ else if(a==="preview"){await doPreview()}
+ else if(a==="pdf"){await doPdf()}
+ else if(a==="csv"){await doCsv()}
+ else if(a==="bkAll"){await doBackup(null)}
+ else if(a==="bkOne"){await doBackup(b.dataset.id)}
+ else if(a==="restore"){$("#bkIn").click()}
+ else if(a==="wipe"){if(!await ask("すべて消す","このスマホの中の報告書・写真・会社の情報を、すべて消します。元に戻せません。先にバックアップを書き出してください。","すべて消す",true))return;for(const o of S.reports.slice())await dropReport(o);await dropKeys([S.me.logo]);S=blank();save();location.hash="#list";route();toast("すべて消しました")}
+});
+document.addEventListener("change",async e=>{const t=e.target;const r=cur();
+ if(t.id==="phIn"){const fs=[...t.files];t.value="";await addPhotos(fs)}
+ else if(t.id==="ph2In"&&t.files[0]){const f=t.files[0];t.value="";const p=curPh();try{toast("読んでいます…");const g=await ingest(f,f.name,f.lastModified);if(p.key2)await dropKeys([p.key2,p.key2+"_t"]);p.key2=g.key;p.w2=g.w;p.h2=g.h;p.name2=g.name;if(!p.cap2)p.cap2=(r.method||[]).includes("赤外線カメラの撮影")?"赤外線":"近景";if(!p.cap1)p.cap1=p.cap2==="赤外線"?"可視":"";touch(r);R.edit()}catch(err){toast("この写真は読めませんでした")}}
+ else if(t.id==="covIn"&&t.files[0]){const f=t.files[0];t.value="";try{const g=await ingest(f,f.name,f.lastModified);if(r.cover)await dropKeys([r.cover,r.cover+"_t"]);r.cover=g.key;r.cw=g.w;r.ch=g.h;touch(r);R.info()}catch(err){toast("この写真は読めませんでした")}}
+ else if(t.id==="logoIn"&&t.files[0]){const f=t.files[0];t.value="";try{const im=await decodeImg(f);const W=im.naturalWidth,H=im.naturalHeight;const s=Math.min(1,800/Math.max(W,H));const c=document.createElement("canvas");c.width=Math.round(W*s);c.height=Math.round(H*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);const blob=await new Promise(ok=>c.toBlob(ok,"image/png"));const key="logo"+uid();await fput(key,blob);if(S.me.logo)await dropKeys([S.me.logo]);S.me.logo=key;S.me.lw=c.width;S.me.lh=c.height;save();R.setup()}catch(err){toast("この画像は読めませんでした")}}
+ else if(t.id==="bkIn"&&t.files[0]){const f=t.files[0];t.value="";await doRestore(f)}
+ else if(t.dataset.act2==="kind"){r.kind=t.value;touch(r);R.info();renderHdr();toast("種類を変えました。題名・注意書きは、必要なら直してください")}
+ else if(t.dataset.pref){S.prefs[t.dataset.pref]=t.checked;save()}
+ else if(t.dataset.ir){const p=curPh();if(p&&p.ir){const v=String(t.value||"").trim();p.ir[t.dataset.ir]=v;r[t.dataset.ir==="hi"?"irHi":"irLo"]=v;p.ir.done=false;touch(r);diagRun()}}
+});
+document.addEventListener("input",e=>{const t=e.target;const r=cur();
+ if(t.dataset.r&&r){r[t.dataset.r]=t.value;touch(r);if(t.dataset.r==="site")renderHdr()}
+ else if(t.dataset.p&&r){const p=curPh();if(!p)return;const k=t.dataset.p;if(k==="t"){const v=fromDtl(t.value);if(isFinite(v)){p.t=v;p.tSrc="hand"}}else p[k]=t.value;touch(r);if((k==="tHi"||k==="tLo")&&$("#tdif")){const d=tdiff(p);$("#tdif").textContent=d!=null?"温度差 "+(d>0?"+":"")+d+"℃":"";const dp=$("#diagPro");if(dp)dp.innerHTML=diagPro(r,p)}}
+ else if(t.dataset.ir&&r){const p=curPh();if(!p||!p.ir)return;p.ir[t.dataset.ir]=t.value;r[t.dataset.ir==="hi"?"irHi":"irLo"]=t.value;touch(r)}
+ else if(t.dataset.me){S.me[t.dataset.me]=t.value;saveSoon()}
+ else if(t.dataset.sd&&r){r.sevDesc=r.sevDesc||{};r.sevDesc[t.dataset.sd]=t.value;touch(r)}
+});
+async function dropKeys(ks){for(const k of ks){if(k){try{await fdel(k)}catch(e){}if(urls.has(k)){URL.revokeObjectURL(urls.get(k));urls.delete(k)}}}}
+async function dropReport(o){const ks=[];o.photos.forEach(p=>{ks.push(p.key,p.key+"_t");if(p.key2)ks.push(p.key2,p.key2+"_t")});if(o.cover)ks.push(o.cover,o.cover+"_t");await dropKeys(ks);S.reports=S.reports.filter(x=>x!==o);if(S.cur===o.id)S.cur=null;save()}
+
+/* ========== 見本 ========== */
+async function loadSample(){toast("見本を入れています…",8000);const r=newReport("roof");
+ Object.assign(r,{sample:true,no:"RF-20260718-01（見本）",issued:"2026-07-25",date:"2026-07-18",t1:"13:00",t2:"13:40",client:"見本物流株式会社（架空）",site:"見本倉庫（架空）",addr:"○○県○○市○○町 0-0-0（架空）",siteInfo:"鉄骨造の倉庫 3棟／金属屋根（折板・波板）",purpose:"定期点検（年1回）",
+  scope:"1号棟・2号棟・3号棟の屋根と、2号棟のひさし。隣の棟の屋根の太陽光パネルは、目で見える範囲だけ。",weather:"晴れ",temp:"31",wind:"2",ac:"マルチコプター（見本）",cam:"可視カメラ 2000万画素（見本）",alt:"屋根から約20〜40m",pilot:"見本 一郎",lead:"見本 一郎",checker:"見本 花子",permit:"国の許可・承認の番号を書きます（見本のため省略）",
+  conclusion:"2号棟のひさしで、屋根材の端に浮きとみられる所があります（No.04）。強風で飛ぶと、下の荷さばき場に落ちるおそれがあります。近くでの確認と固定を至急おすすめします。\n3号棟の屋根に、塗装の劣化とみられる色むらがあります（No.03）。塗り替えの時期を、屋根の工事の会社に相談することをおすすめします。\nほかの屋根では、目で見える範囲で、割れ・ずれは見られませんでした（No.01・No.02・No.05）。",
+  next:"台風・大雪のあとと、1年後の同じ時期。同じ向き・同じ高さで撮り、今回の写真と比べます。",
+  meOverride:{co:"○○ドローン点検（見本）",addr:"〒000-0000 ○○県○○市○○ 0-0-0",tel:"000-000-0000",mail:"info@example.jp",person:"見本 一郎",qual:"二等無人航空機操縦士（見本）"}});
+ r.notes=[COMMON_NOTE].concat(KINDS.roof.notes,["見本：写真は KFJドローンスクールの空撮写真です。建物の名前・所見・会社・人物は、すべて説明のための架空のものです。"]).join("\n");
+ const base=new Date(2026,6,18,13,6).getTime();
+ const L=[["s3-yane2.jpg","1号棟 屋根 全体（北から）","屋根全体","n","目で見える範囲では、屋根材の割れ・ずれ・さびは見られない。",""],
+  ["s2-yane.jpg","2号棟 屋根 棟の換気口","屋根の上の設備","c","換気口のまわりに汚れがある。換気口の損傷は見られない。","次回の点検で比べる"],
+  ["s4-koya.jpg","3号棟（小さい倉庫） 屋根","さび・塗装のはがれ","b","屋根材に色むらがあり、塗装の劣化とみられる。さびが進むと、穴あきにつながるおそれがある。","屋根の工事の会社に、塗り替えの時期の目安を相談する"],
+  ["s5-noki.jpg","2号棟 西面 ひさし（荷さばき場の上）","継ぎ目・ボルトのゆるみ","a","ひさしの屋根材の端に、浮きとみられる所がある。強風で屋根材が飛ぶと、下の荷さばき場に落ちるおそれがある。","屋根の工事の会社が近くで確認し、固定する。確認までの間、強風の日は下に人が入らないようにする"],
+  ["s1-panel.jpg","隣の棟 屋根の太陽光パネル（参考）","屋根の上の設備","c","パネルの表面に薄い汚れがある。可視の写真だけで、発電の状態は調べていない。","設備の管理者に伝える"]];
+ for(let i=0;i<L.length;i++){const x=L[i];const bl=await (await fetch("sample/"+x[0])).blob();const g=await ingest(bl,x[0],base);const p=newPhoto(g);Object.assign(p,{t:base+i*4*60000,tSrc:"exif",alt:[38,24,22,18,30][i],where:x[1],item:x[2],sev:x[3],find:x[4],act:x[5],name:"DJI_202607181"+p2(31+i)+"0"+p2(i)+"_000"+(i+1)+"_D.JPG"});r.photos.push(p)}
+ const cb=await (await fetch("sample/s0-zenkei.jpg")).blob();const cg=await ingest(cb,"s0-zenkei.jpg",base);r.cover=cg.key;r.cw=cg.w;r.ch=cg.h;
+ touch(r);save();toast("見本を入れました");location.hash="#info";route()}
+
+/* ========== 報告書を描く（A4 縦、単位は mm） ========== */
+const FONT='"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+const NAVY="#1B3358",BLUE="#2D6CDF",INK="#1A2433",MUTE="#677285",LINE="#C5CFDC",LBG="#EEF2F8",HEADBG="#1F3A63";
+const MC=document.createElement("canvas").getContext("2d");const MS=10;
+const mfont=(sz,w)=>{MC.font=`${w||400} ${sz*MS}px ${FONT}`};
+function twm(s,sz,w){mfont(sz,w);return MC.measureText(String(s)).width/MS}
+const NOHEAD="、。，．・：；？！）」』】〕｝〉》ーっゃゅょァィゥェォッャュョ%％℃,.:;)]";
+function wrap(s,w,sz,wt){mfont(sz,wt);const out=[];String(s==null?"":s).split("\n").forEach(par=>{let l="";for(const ch of par){if(l&&MC.measureText(l+ch).width/MS>w&&!NOHEAD.includes(ch)){out.push(l);l=ch}else l+=ch}out.push(l)});return out}
+function clipT(s,w,sz,wt){s=String(s||"");if(twm(s,sz,wt)<=w)return s;while(s.length&&twm(s+"…",sz,wt)>w)s=s.slice(0,-1);return s+"…"}
+let G=null,K=1;
+function T(s,x,y,sz,o){o=o||{};G.font=`${o.w||400} ${sz*K}px ${FONT}`;G.fillStyle=o.c||INK;G.textBaseline="middle";let xx=x;if(o.al==="r")xx=x-twm(s,sz,o.w);else if(o.al==="c")xx=x-twm(s,sz,o.w)/2;G.fillText(String(s),xx*K,y*K)}
+function Rc(x,y,w,h,fill,stroke,lw){if(fill){G.fillStyle=fill;G.fillRect(x*K,y*K,w*K,h*K)}if(stroke){G.strokeStyle=stroke;G.lineWidth=(lw||.2)*K;G.strokeRect(x*K,y*K,w*K,h*K)}}
+function RR(x,y,w,h,r,fill,stroke,lw){G.beginPath();G.roundRect?G.roundRect(x*K,y*K,w*K,h*K,r*K):G.rect(x*K,y*K,w*K,h*K);if(fill){G.fillStyle=fill;G.fill()}if(stroke){G.strokeStyle=stroke;G.lineWidth=(lw||.2)*K;G.stroke()}}
+function Ln(x1,y1,x2,y2,c,lw,dash){G.beginPath();G.setLineDash(dash?dash.map(d=>d*K):[]);G.moveTo(x1*K,y1*K);G.lineTo(x2*K,y2*K);G.strokeStyle=c||LINE;G.lineWidth=(lw||.2)*K;G.stroke();G.setLineDash([])}
+function badge(k,x,y,sz){const s=SEVK[k]||UNSEV;sz=sz||2.7;const w=twm(s.name,sz,700)+sz*1.3,h=sz*1.75;RR(x,y,w,h,.8,s.bg,s.c,.25);T(s.name,x+w/2,y+h/2+.1,sz,{w:700,c:s.c,al:"c"});return w}
+function cellLines(text,w,sz,wt,pad){return wrap(text==null||text===""?"—":text,w-pad*2,sz,wt)}
+/* 表：rows=[[{t,w,bg,bold,c,al,badge}...]] */
+function mkRow(cells,sz,pad,minH){sz=sz||2.9;pad=pad==null?1.6:pad;const lh=sz*1.55;const cs=cells.map(c=>{const ls=c.badge!=null?[]:cellLines(c.t,c.w,c.sz||sz,c.bold?700:400,pad);return Object.assign({},c,{ls,lh:(c.sz||sz)*1.55,sz:c.sz||sz,h:c.badge!=null?(c.sz||sz)*1.75+pad*2:ls.length*(c.sz||sz)*1.55+pad*2})});return{cs,pad,h:Math.max(minH||0,...cs.map(c=>c.h))}}
+function drawRow(row,x,y){let xx=x;row.cs.forEach(c=>{if(c.bg)Rc(xx,y,c.w,row.h,c.bg);if(c.badge!=null){badge(c.badge,xx+row.pad,y+row.pad,c.sz*.95)}else{c.ls.forEach((l,i)=>{const yy=y+row.pad+c.lh*(i+.5);T(l,c.al==="c"?xx+c.w/2:c.al==="r"?xx+c.w-row.pad:xx+row.pad,yy,c.sz,{w:c.bold?700:400,c:c.c||INK,al:c.al})})}Rc(xx,y,c.w,row.h,null,LINE,.2);xx+=c.w});return y+row.h}
+function headRow(labels,widths,sz){return mkRow(labels.map((t,i)=>({t,w:widths[i],bg:HEADBG,c:"#fff",bold:1})),sz||2.8,1.6,7.5)}
+function kvRows(rows,x,w,lw,sz,minH){return rows.map(([k,v])=>mkRow([{t:k,w:lw,bg:LBG,bold:1,c:NAVY},{t:v,w:w-lw}],sz,1.8,minH))}
+function secHead(title,y){Rc(12,y,1.6,10,BLUE);T(title,17,y+5.2,6,{w:700,c:NAVY});Ln(12,y+12,198,y+12,NAVY,.35);return y+17}
+function subHead(title,y,note){Rc(12,y,1,6.4,BLUE);T(title,15.5,y+3.3,4.1,{w:700,c:NAVY});if(note)T(note,15.5+twm(title,4.1,700)+3,y+3.5,2.6,{c:MUTE});return y+9.5}
+function sampleMark(){G.save();G.translate(105*K,150*K);G.rotate(-Math.PI/7);G.fillStyle="rgba(27,51,88,.05)";G.font=`700 ${16*K}px ${FONT}`;G.textAlign="center";G.textBaseline="middle";for(let i=-3;i<=3;i++)G.fillText("見本　見本　見本",0,i*48*K);G.restore();G.textAlign="left";RR(96,4.5,18,7,1.2,"#C62828");T("見本",105,8.1,3.6,{w:700,c:"#fff",al:"c"})}
+function chrome(D,n,N,cover){const r=D.r;if(!cover){const t1=(r.title||"").replace(/\s*\n\s*/g," ");T(clipT(t1+"｜"+(r.site||""),118,2.7,700),12,11,2.7,{w:700,c:NAVY});T(clipT(r.no||"",60,2.7),198,11,2.7,{c:MUTE,al:"r"});Ln(12,14.5,198,14.5,LINE,.3)}
+ Ln(12,284,198,284,LINE,.3);const ft=[D.me.co,r.sample?"この報告書は説明用の見本です。中身はすべて架空です。":""].filter(Boolean).join("｜");T(clipT(ft,160,2.4),12,288.5,2.4,{c:MUTE});T(n+" / "+N,198,288.5,3,{w:700,c:NAVY,al:"r"});if(r.sample)sampleMark()}
+/* 写真：PDF のときは場所だけ覚えて、あとで写真そのものを重ねる（くっきり残す） */
+const bmps=new Map();
+async function bmp(key){if(bmps.has(key))return bmps.get(key);let b=null;try{const bl=await fget(key);if(bl)b=await createImageBitmap(bl)}catch(e){}bmps.set(key,b);return b}
+async function pic(P,key,x,y,w,h,mode,marks){const d=key&&P.dims[key];if(!d){Rc(x,y,w,h,"#EEF1F5");T("写真なし",x+w/2,y+h/2,3,{c:MUTE,al:"c"});return}
+ const ar=d[0]/d[1];let dw,dh;if(mode==="cover"){if(w/h>ar){dw=w;dh=w/ar}else{dh=h;dw=h*ar}}else{if(w/h>ar){dh=h;dw=h*ar}else{dw=w;dh=w/ar}}const dx=x+(w-dw)/2,dy=y+(h-dh)/2;
+ if(mode!=="cover")Rc(x,y,w,h,"#F1F4F8");
+ if(P.pdf){P.imgs.push({key,x:dx,y:dy,w:dw,h:dh,clip:mode==="cover"?[x,y,w,h]:null,marks:marks||null});return}
+ const b=await bmp(P.thumb?key+"_t":key)||await bmp(key);if(!b)return;G.save();G.beginPath();G.rect(x*K,y*K,w*K,h*K);G.clip();G.drawImage(b,dx*K,dy*K,dw*K,dh*K);G.restore();(marks||[]).forEach(m=>{const cx=(dx+m.x*dw)*K,cy=(dy+m.y*dh)*K;G.beginPath();G.arc(cx,cy,3.2*K,0,Math.PI*2);G.lineWidth=.9*K;G.strokeStyle="#fff";G.stroke();G.beginPath();G.arc(cx,cy,3.9*K,0,Math.PI*2);G.lineWidth=.45*K;G.strokeStyle=NAVY;G.stroke()})}
+
+/* 地図（国土地理院の写真のタイル） */
+const lx=(lon,z)=>(+lon+180)/360*256*2**z;const ly=(lat,z)=>{const s=Math.sin(+lat*Math.PI/180);return(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**z};
+const tiles=new Map();
+async function tile(z,x,y){const k=z+"/"+x+"/"+y;if(tiles.has(k))return tiles.get(k);let b=null;try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),8000);const res=await fetch(`https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/${k}.jpg`,{mode:"cors",signal:ctl.signal});clearTimeout(tm);if(res.ok)b=await createImageBitmap(await res.blob())}catch(e){}tiles.set(k,b);return b}
+
+async function layout(r,opt){const me=r.meOverride||S.me||{};const KD=KINDS[r.kind];const st=stats(r);
+ const dims={};r.photos.forEach(p=>{dims[p.key]=[p.w,p.h];if(p.key2)dims[p.key2]=[p.w2,p.h2]});if(r.cover&&r.cw)dims[r.cover]=[r.cw,r.ch];if(me.logo&&me.lw)dims[me.logo]=[me.lw,me.lh];
+ const nums=r.photos.map((p,i)=>({p,no:i+1}));const geo=nums.filter(x=>hasLL(x.p));const useMap=opt.map&&geo.length>0;const hasT=r.photos.some(p=>tLine(p));
+ const D={r,me,KD,st,dims,opt,secs:[],pages:[],hasT,over:new Set()};{let h=0;String(r.conclusion||"").split("\n").map(t=>t.trim()).filter(Boolean).forEach(b=>{h+=wrap(b,176,3.25).length*5.1+1.4});D.cut=99+h>(st.a?190:228)}const secs=D.secs,pages=D.pages;
+ const sec=name=>{const s={name,num:secs.length+1,page:pages.length+1};secs.push(s);return s};
+ pages.push({draw:(P,n,N)=>pgCover(P,D,n,N)});
+ {const s=sec("総まとめ");pages.push({draw:(P,n,N)=>pgSummary(P,D,s,n,N)})}
+ {const s=sec("点検の範囲と条件");const rws=kvRows(condRows(D),12,186,38,3.1,8);const sevH=9.5+SEV.reduce((a,sv)=>a+sevRow(r,sv).h,0)+3+wrap(COND_NOTE,186,2.6).length*4;const ch=[];let cu=[],y=37;rws.forEach(rw=>{if(y+rw.h>278&&cu.length){ch.push(cu);cu=[];y=37}cu.push(rw);y+=rw.h});ch.push(cu);if(y+8+sevH>281)ch.push([]);ch.forEach((c,ci)=>pages.push({draw:(P,n,N)=>pgCond(P,D,s,c,ci===ch.length-1,ci,ch.length,n,N)}))}
+ if(useMap){const s=sec("撮影位置の図");pages.push({draw:(P,n,N)=>pgMap(P,D,s,geo,n,N)})}
+ {const s=sec("点検の結果の一覧");const W=hasT?[11,21,32,28,16,40,38]:[11,21,34,30,48,42];const H=hasT?["No.","程度","場所","項目","温度差","所見","おすすめの対応"]:["No.","程度","場所","項目","所見","おすすめの対応"];
+  const rows=nums.map(({p,no})=>{const c=[{t:p2(no),w:W[0],al:"c",bold:1},{badge:p.sev,w:W[1]},{t:p.where,w:W[2]},{t:p.item,w:W[3]}];if(hasT){const d=tdiff(p);c.push({t:d!=null?(d>0?"+":"")+d+"℃":"—",w:W[4],al:"r"})}c.push({t:p.find,w:W[hasT?5:4]},{t:p.act,w:W[hasT?6:5]});return mkRow(c,2.75,1.5,7)});
+  const hr=headRow(H,W,2.7);const chunks=[];let curc=[],y=37+hr.h;const lim=hasT?266:270;rows.forEach(rw=>{if(y+rw.h>lim&&curc.length){chunks.push(curc);curc=[];y=37+hr.h}curc.push(rw);y+=rw.h});if(curc.length||!chunks.length)chunks.push(curc);
+  chunks.forEach((ch,ci)=>pages.push({draw:(P,n,N)=>pgList(P,D,s,hr,ch,ci,chunks.length,n,N)}))}
+ {const s=sec("写真と所見");const Hh=(281-37-3)/2;const pl=nums.map(x=>Object.assign({},x,{full:!planBlock(D,x.p,Hh).fits}));const grp=[];for(let i=0;i<pl.length;){const a=pl[i],b=pl[i+1];if(!a.full&&b&&!b.full){grp.push([a,b]);i+=2}else{grp.push([a]);i++}}if(!grp.length)grp.push([]);grp.forEach((a,gi)=>pages.push({draw:(P,n,N)=>pgPhotos(P,D,s,a,gi===0,n,N)}))}
+ {const s=sec("まとめとおすすめの対応");const items=endItems(D);const pgs=[];let cu=[],y=37;items.forEach(it=>{const need=it.h+(it.tbl&&(!cu.length||cu[cu.length-1].it.tbl!==it.tbl)?it.th:0);if(y+need>278&&cu.length){pgs.push(cu);cu=[];y=37}const head=it.tbl&&(!cu.length||cu[cu.length-1].it.tbl!==it.tbl);cu.push({it,y,head});y+=it.h+(head?it.th:0)});if(cu.length)pgs.push(cu);
+  pgs.forEach((pg,pi)=>pages.push({draw:(P,n,N)=>pgEnd(P,D,s,pg,pi,n,N)}))}
+ secs.forEach((s,i)=>{s.end=i<secs.length-1?secs[i+1].page-1:pages.length});
+ return D}
+
+async function pgCover(P,D,n,N){const r=D.r,me=D.me;chrome(D,n,N,true);
+ RR(12,15,30,8.5,1,NAVY);T("点検報告書",27,19.3,3.4,{w:700,c:"#fff",al:"c"});T("報告書番号　"+(r.no||"—"),46,19.3,3.1,{c:MUTE});
+ if(D.opt.stamp){["承認","確認","作成"].forEach((l,i)=>{const x=144+i*18;Rc(x,30,18,5.5,LBG,LINE,.25);T(l,x+9,32.85,2.6,{al:"c",c:NAVY,w:700});Rc(x,35.5,18,17,"#fff",LINE,.25)})}
+ const tl=(r.title||D.KD.title).split("\n").map(s=>s.trim()).filter(Boolean).slice(0,3);const maxW=D.opt.stamp?128:186;let sz=10;while(sz>6&&tl.some(t=>twm(t,sz,700)>maxW))sz-=.2;
+ let y=36;tl.forEach(t=>{T(t,12,y+sz/2,sz,{w:700,c:NAVY});y+=sz*1.32});
+ const sub=[r.site,r.purpose].filter(Boolean).join("　");if(sub){T(clipT(sub,D.opt.stamp?128:186,4.5,700),12,y+3.5,4.5,{w:700,c:BLUE});y+=8}
+ y=Math.max(y+4,D.opt.stamp?58:52);
+ if(r.cover&&D.dims[r.cover]){await pic(P,r.cover,0,y,210,62,"cover");y+=68}else{Rc(12,y,186,1,NAVY);y+=7}
+ const rows=[["提出先",r.client?r.client+(r.hon&&r.hon!=="なし"?"　"+r.hon:""):""],[D.KD.siteLbl,r.site],["所在地",r.addr],["点検日",[jdate(r.date),r.t1?(r.t1+(r.t2?"〜"+r.t2:"")):""].filter(Boolean).join("　")],["点検の方法",(r.method||[]).map(mCover).join("、")],["提出日・版",[jdate(r.issued),r.ver].filter(Boolean).join("　")]];
+ kvRows(rows,12,186,32,3.3,8.6).forEach(rw=>{y=drawRow(rw,12,y)});
+ // 目次
+ const tocRows=Math.ceil(D.secs.length/2);const tocH=12+tocRows*7.2;const ty=280-tocH;
+ // 会社・署名
+ let cy=Math.max(y+7,ty-34);let cx=12;
+ T("点検・報告",12,cy+2,2.7,{w:700,c:MUTE});cy+=6;
+ if(me.logo&&D.dims[me.logo]){const d=D.dims[me.logo];const lh=12,lw=Math.min(36,lh*d[0]/d[1]);await pic(P,me.logo,12,cy,lw,lh);cx=12+lw+4;if(!P.pdf){}}
+ const co=[me.co&&{t:me.co,sz:3.6,w:700},me.dept&&{t:me.dept,sz:3},me.addr&&{t:me.addr,sz:3},(me.tel||me.mail)&&{t:[me.tel&&"電話 "+me.tel,me.mail].filter(Boolean).join("　"),sz:3}].filter(Boolean);
+ if(!co.length)co.push({t:"（会社の情報は「設定」で入れます）",sz:3,c:MUTE});
+ let yy=cy+2;co.forEach(l=>{T(clipT(l.t,100-(cx-12),l.sz,l.w),cx,yy,l.sz,{w:l.w,c:l.c||INK});yy+=l.sz*1.65});
+ const sx=116;[["点検責任者",r.lead],["報告書の確認",r.checker]].forEach(([k,v],i)=>{const by=cy+2+i*11;T(k,sx,by+2,3,{c:MUTE});T(clipT(v||"",48,3.6),sx+27,by+2,3.6);Ln(sx+26,by+5.5,198,by+5.5,INK,.25)});
+ // 目次の枠
+ Rc(12,ty,186,tocH,"#fff",LINE,.3);T("目次",17,ty+5.5,3.2,{w:700,c:NAVY});
+ D.secs.forEach((s,i)=>{const col=i<tocRows?0:1,row=i<tocRows?i:i-tocRows;const x=20+col*92,yy=ty+12+row*7.2;T(`${s.num}. ${s.name}`,x,yy,3,{});const pg=s.end>s.page?`${s.page}〜${s.end}`:String(s.page);T(pg,x+80,yy,3,{al:"r",c:NAVY,w:700});Ln(x,yy+2.6,x+80,yy+2.6,LINE,.2,[.6,.6])})}
+
+async function pgSummary(P,D,s,n,N){const r=D.r,st=D.st;chrome(D,n,N);let y=secHead(`${s.num}. ${s.name}`,20);
+ const cards=[[st.n,"記録した写真（件）",""],[st.abn,"異常として記録（件）","経過観察を含む"],[st.a,"至急の対応（件）","",SEVK.a.c],[st.b,"早めに対応（件）","",SEVK.b.c]];
+ const cw=(186-9)/4;cards.forEach((c,i)=>{const x=12+i*(cw+3);RR(x,y,cw,24,1,"#fff",LINE,.3);Rc(x,y,cw,1.2,c[3]||NAVY);T(String(c[0]),x+4,y+9.5,8.6,{w:700,c:c[3]&&c[0]?c[3]:NAVY});T(c[1],x+4,y+17,2.8,{c:INK});if(c[2])T(c[2],x+4,y+20.8,2.5,{c:MUTE})});y+=28;
+ const sc=["a","b","c"].map(k=>SEVK[k]);const sw=(186-6)/3;sc.forEach((sv,i)=>{const x=12+i*(sw+3);RR(x,y,sw,21,1,"#fff",sv.c,.45);T(sv.name,x+4,y+5,3.6,{w:700,c:sv.c});T(st[sv.k]+"件",x+5+twm(sv.name,3.6,700),y+5,4.4,{w:700,c:INK});const ls=wrap((r.sevDesc&&r.sevDesc[sv.k])||sv.def,sw-8,2.45).slice(0,3);ls.forEach((l,j)=>T(l,x+4,y+10+j*3.6,2.45,{c:MUTE}))});y+=26;
+ y=subHead("結論",y);const bl=String(r.conclusion||"").split("\n").map(t=>t.trim()).filter(Boolean);if(!bl.length)bl.push("（結論はまだ書かれていません）");
+ const ya=D.st.a?190:228;let cut=false;for(const b of bl){const ls=wrap(b,176,3.25);if(y+ls.length*5.1>ya){cut=true;break}T("・",13,y+2.4,3.25,{c:NAVY,w:700});ls.forEach((l,i)=>T(l,17,y+2.4+i*5.1,3.25,{w:i===0&&false?700:400}));y+=ls.length*5.1+1.4}
+ if(cut){T("（続きは「まとめとおすすめの対応」をご覧ください）",17,y+2,2.6,{c:MUTE});y+=5}
+ y+=3;
+ // 項目ごとの件数
+ const cnt={};r.photos.forEach(p=>{if("abc".includes(p.sev)&&p.sev){const k=p.item||"（項目なし）";cnt[k]=(cnt[k]||0)+1}});const ks=Object.keys(cnt);
+ if(ks.length&&y<230){y=subHead("項目ごとの件数",y,"異常として記録したもの");const per=Math.min(5,ks.length);const w=186/per;let i=0;for(;i<ks.length&&y<(st.a?222:252);i+=per){const sl=ks.slice(i,i+per);const ws=sl.map(()=>w);const h=mkRow(sl.map((k,j)=>({t:k,w:ws[j],bg:HEADBG,c:"#fff",bold:1,al:"c"})),2.6,1.4,7);const v=mkRow(sl.map((k,j)=>({t:cnt[k]+"件",w:ws[j],al:"c",bold:1})),3,1.4,7);y=drawRow(h,12,y);y=drawRow(v,12,y)}if(i<ks.length){T("ほかの項目は、一覧表をご覧ください。",12,y+2.5,2.6,{c:MUTE});y+=5}y+=5}
+ // 至急
+ const urg=r.photos.map((p,i)=>({p,no:i+1})).filter(x=>x.p.sev==="a");
+ if(urg.length&&y<252){y=subHead("至急の対応をお願いしたいもの",y);const W=[20,44,40,82];y=drawRow(headRow(["番号","場所","異常","おすすめの対応"],W),12,y);let left=0;
+  for(const x of urg){const rw=mkRow([{t:noStr(x.no),w:W[0],bold:1,c:SEVK.a.c},{t:x.p.where,w:W[1]},{t:x.p.item,w:W[2]},{t:x.p.act,w:W[3]}],2.9,1.6,8);if(y+rw.h>276){left++;continue}y=drawRow(rw,12,y)}
+  if(left)T(`ほかに ${left}件（一覧表をご覧ください）`,12,y+3,2.6,{c:MUTE})}else if(urg.length){T(`至急の対応をお願いしたいもの：${urg.map(x=>noStr(x.no)).join("・")}（一覧表をご覧ください）`,12,y+3,2.8,{w:700,c:SEVK.a.c})}
+ const lp=D.secs.find(x=>x.name==="点検の結果の一覧"),pp=D.secs.find(x=>x.name==="写真と所見");T(`番号は写真の番号です。一覧表は${lp.page}ページ、写真と所見は${pp.page}ページから。`,12,280,2.5,{c:MUTE})}
+
+const COND_NOTE="この区分は、この報告書で決めたもので、法令や指針で決められた区分ではありません。いつ・どう直すかは、ご依頼者が専門の会社と相談して決めてください。";
+function condRows(D){const r=D.r;
+ const wx=[r.weather,r.temp!==""&&r.temp!=null&&r.temp!==undefined&&String(r.temp).trim()?`気温 ${r.temp}℃`:"",String(r.wind||"").trim()?`風速 ${r.wind}m/s`:"",r.kind==="solar"&&String(r.sun||"").trim()?`日射 ${r.sun}W/m²`:""].filter(Boolean).join("／");
+ return [[D.KD.siteLbl,r.site],["所在地",r.addr],[D.KD.infoLbl,r.siteInfo],["点検の目的",r.purpose],["点検の範囲",r.scope],["点検日時",[jdate(r.date),r.t1?(r.t1+(r.t2?"〜"+r.t2:"")):""].filter(Boolean).join("　")],["天気・気象",wx],["点検の方法",(r.method||[]).map(mName).join("、")],["機体",r.ac],["カメラ",r.cam],["高さ・距離",r.alt],["操縦者",r.pilot],["点検責任者",r.lead],["飛行の許可・承認",r.permit],["行っていない調査・試験",r.notDone]].filter(x=>String(x[1]||"").trim())}
+const sevRow=(r,sv)=>mkRow([{badge:sv.k,w:30,sz:3},{t:(r.sevDesc&&r.sevDesc[sv.k])||sv.def,w:156}],3,1.8,9);
+/* 項目が多いときは次のページへ続ける（行を捨てない） */
+async function pgCond(P,D,s,rows,last,ci,cn,n,N){const r=D.r;chrome(D,n,N);let y=secHead(`${s.num}. ${s.name}${cn>1?`（${ci+1}/${cn}）`:""}`,20);
+ rows.forEach(rw=>{y=drawRow(rw,12,y)});if(!last)return;if(rows.length)y+=8;
+ y=subHead("異常の程度の区分",y,"この報告書での決め方");
+ SEV.forEach(sv=>{y=drawRow(sevRow(r,sv),12,y)});
+ y+=3;wrap(COND_NOTE,186,2.6).forEach(l=>{T(l,12,y+1.5,2.6,{c:MUTE});y+=4})}
+
+async function pgMap(P,D,s,geo,n,N){chrome(D,n,N);let y=secHead(`${s.num}. ${s.name}`,20);const ax=12,ay=y,aw=186,ah=168,sc=4.6;
+ let z=18;const ext=zz=>{const xs=geo.map(g=>lx(g.p.lon,zz)),ys=geo.map(g=>ly(g.p.lat,zz));return{x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys),y2:Math.max(...ys)}};
+ for(z=18;z>4;z--){const e=ext(z);if(e.x2-e.x1<=aw*sc*.78&&e.y2-e.y1<=ah*sc*.78)break}
+ const e=ext(z);const cx=(e.x1+e.x2)/2,cy=(e.y1+e.y2)/2;const x0=cx-aw*sc/2,y0=cy-ah*sc/2;
+ Rc(ax,ay,aw,ah,"#DDE3EA");G.save();G.beginPath();G.rect(ax*K,ay*K,aw*K,ah*K);G.clip();let fail=0,tot=0;
+ for(let tx=Math.floor(x0/256);tx<=Math.floor((x0+aw*sc)/256);tx++)for(let ty=Math.floor(y0/256);ty<=Math.floor((y0+ah*sc)/256);ty++){tot++;const b=await tile(z,tx,ty);if(!b){fail++;continue}G.drawImage(b,(ax+(tx*256-x0)/sc)*K,(ay+(ty*256-y0)/sc)*K,(256/sc)*K+1,(256/sc)*K+1)}
+ G.restore();Rc(ax,ay,aw,ah,null,LINE,.3);
+ const placed=[];geo.forEach(g=>{let mx=ax+(lx(g.p.lon,z)-x0)/sc,my=ay+(ly(g.p.lat,z)-y0)/sc;let k=0;while(placed.some(q=>Math.hypot(q[0]-mx,q[1]-my)<5.4)&&k<24){const an=k*.9;mx+=Math.cos(an)*2.6;my+=Math.sin(an)*2.6;k++}placed.push([mx,my]);
+  const sv=SEVK[g.p.sev]||UNSEV;G.beginPath();G.arc(mx*K,my*K,2.7*K,0,Math.PI*2);G.fillStyle=sv.c;G.fill();G.lineWidth=.5*K;G.strokeStyle="#fff";G.stroke();T(String(g.no),mx,my+.1,2.5,{w:700,c:"#fff",al:"c"})});
+ // 方位
+ RR(ax+aw-12,ay+3,9,11,1,"rgba(255,255,255,.88)");T("N",ax+aw-7.5,ay+6.2,2.8,{w:700,c:NAVY,al:"c"});G.beginPath();G.moveTo((ax+aw-7.5)*K,(ay+8)*K);G.lineTo((ax+aw-9.3)*K,(ay+12.6)*K);G.lineTo((ax+aw-5.7)*K,(ay+12.6)*K);G.closePath();G.fillStyle=NAVY;G.fill();
+ // 縮尺
+ const mpp=156543.03*Math.cos(cy?(Math.atan(Math.sinh(Math.PI*(1-2*cy/(256*2**z))))):0)/2**z*256/256;const mPerMm=mpp*sc;const cand=[5,10,20,50,100,200,500,1000,2000,5000];const len=cand.find(c=>c/mPerMm>=18)||5000;const lmm=len/mPerMm;
+ RR(ax+3,ay+ah-9,lmm+14,6,1,"rgba(255,255,255,.88)");Ln(ax+5,ay+ah-5,ax+5+lmm,ay+ah-5,INK,.5);Ln(ax+5,ay+ah-6.5,ax+5,ay+ah-5,INK,.5);Ln(ax+5+lmm,ay+ah-6.5,ax+5+lmm,ay+ah-5,INK,.5);T(len>=1000?len/1000+"km":len+"m",ax+7+lmm,ay+ah-5.5,2.4,{w:700});
+ // 出典（地図の上にも出す）
+ {const at="地図：国土地理院";const tw=twm(at,2.4)+5;RR(ax+aw-tw-3,ay+ah-9,tw,6,1,"rgba(255,255,255,.88)");T(at,ax+aw-3-tw/2,ay+ah-5.9,2.4,{al:"c",c:INK})}
+ D.mapFail=fail;D.mapTot=tot;if(fail)T(fail===tot?"地図を読めませんでした（電波のある所で作り直してください）":"地図の一部を読めませんでした",ax+aw/2,ay+ah/2,3.2,{w:700,c:"#B42318",al:"c"});
+ y=ay+ah+5;let x=12;SEV.forEach(sv=>{G.beginPath();G.arc((x+2)*K,(y+1.5)*K,1.8*K,0,Math.PI*2);G.fillStyle=sv.c;G.fill();T(sv.name,x+5,y+1.6,2.8,{});x+=10+twm(sv.name,2.8)});y+=7;
+ const miss=D.r.photos.map((p,i)=>hasLL(p)?null:noStr(i+1)).filter(Boolean);
+ const notes=["印の数字は写真の番号です。印の場所は、写真に記録された機体の位置（目安）で、写した物の位置とは少しずれます。","重なる印は、少しずらして描いています。"];if(miss.length)notes.push("位置の記録がない写真："+miss.slice(0,20).join("・")+(miss.length>20?" ほか":""));
+ notes.forEach(t=>wrap(t,186,2.6).forEach(l=>{T(l,12,y,2.6,{c:INK});y+=4}));y+=1;T("地図：国土地理院 地理院タイル（全国最新写真（シームレス））に、番号・縮尺・方位を加えて作成",12,y,2.5,{c:MUTE});y+=3.6;T("https://maps.gsi.go.jp/development/ichiran.html",12,y,2.5,{c:MUTE})}
+
+async function pgList(P,D,s,hr,rows,ci,cn,n,N){chrome(D,n,N);let y=secHead(`${s.num}. ${s.name}${cn>1?`（${ci+1}/${cn}）`:""}`,20);y=drawRow(hr,12,y);rows.forEach(rw=>{y=drawRow(rw,12,y)});if(!rows.length)T("写真がありません",105,y+8,3,{c:MUTE,al:"c"});
+ if(ci===cn-1){y+=3;const t=D.hasT?"温度差は、異常のある所の温度と、同じ条件の異常のない所（平常部）の温度との差です。":"";wrap(["程度の区分は「点検の範囲と条件」のページをご覧ください。",t].filter(Boolean).join(""),186,2.5).forEach(l=>{T(l,12,y+1,2.5,{c:MUTE});y+=3.8})}}
+
+function shotLine(p){return [jdt(p.t),num(p.alt)>0||num(p.alt)===0?`高さ 約${Math.round(num(p.alt))}m`:""].filter(Boolean).join("・")}
+/* 写真1件の割り付け。入りきらないかは layout でも同じ計算で調べる */
+function planBlock(D,p,H){const fn=D.opt.fname;const sum=a=>a.reduce((t,b)=>t+b.h,0);const rh=rs=>sum(kvRows(rs,15,180,26,3,7));let rows,g,y=10;
+ if(p.key2){rows=[["撮影",[shotLine(p),hasLL(p)?`位置 ${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}`:""].filter(Boolean).join("・")]];if(tLine(p))rows.push(["温度",tLine(p)]);{const dl=diagLine(D.r,p);if(dl)rows.push(["判定の目安",dl])}rows.push(["所見",p.find],["おすすめの対応",p.act]);
+  const w=(180-4)/2,ar=Math.max(p.w/p.h,(p.w2||4)/(p.h2||3));const ph=Math.max(44,Math.min(w/ar+.5,H-10-rh(rows)-8));g={pair:1,w,ph};y+=ph+5}
+ else{rows=[["所見",p.find],["おすすめの対応",p.act]];{const dl=diagLine(D.r,p);if(dl)rows.unshift(["判定の目安",dl])}const ar=p.w/p.h;let ph=Math.max(48,Math.min(96,H-10-rh(rows)-(p.cap1?8:6)));const w=Math.min(117,Math.max(88,ph*ar));ph=Math.max(48,Math.min(ph,w/ar));const sx=15+w+3,sw=195-sx;
+  const side=[["撮影日時",jdt(p.t)],["高さ",num(p.alt)>=0&&String(p.alt).trim()?`約${Math.round(num(p.alt))}m`:""],["位置",hasLL(p)?`${(+p.lat).toFixed(5)}\n${(+p.lon).toFixed(5)}`:""],["温度",tLine(p).replace(/／/g,"\n")],["写真",fn?p.name:""]].filter(v=>v[1]);
+  let ssz=2.7,sb;for(;;){sb=kvRows(side,sx,sw,15,ssz,7);if(sum(sb)<=ph||ssz<=2.3)break;ssz=Math.round((ssz-.1)*10)/10}
+  const keep=[],moved=[];let sy=0;sb.forEach((rw,i)=>{if(sy+rw.h<=ph){keep.push(rw);sy+=rw.h}else moved.push([side[i][0],side[i][1].replace(/\n/g,"　")])});rows=moved.concat(rows);
+  g={w,ph,sx,keep};y+=ph+(p.cap1?5:3)}
+ const avail=H-3-y;let sz=3,built,h;for(;;){built=kvRows(rows,15,180,26,sz,7);h=sum(built);if(h<=avail||sz<=2.3)break;sz=Math.round((sz-.1)*10)/10}
+ return Object.assign(g,{built,fits:y+h<=H-2})}
+async function photoBlock(P,D,x0,y0,H,p,no){RR(12,y0,186,H,1.4,"#fff",LINE,.3);
+ let x=15;const ty=y0+3;const bw=badge(p.sev,x,ty+.3,2.8);x+=bw+3;T(noStr(no),x,ty+2.8,4.6,{w:700,c:NAVY});x+=twm(noStr(no),4.6,700)+3;
+ T(clipT([p.where,p.item].filter(Boolean).join("　")||"（場所・項目なし）",198-3-x,3.5,700),x,ty+2.8,3.5,{w:700});
+ let y=y0+10;const fn=D.opt.fname;const pl=planBlock(D,p,H);
+ const cap=(c,nm,cx,cy,w)=>{const t=[c,fn?nm:""].filter(Boolean).join("　");if(t)T(clipT(t,w,2.35),cx,cy+1.6,2.35,{c:MUTE})};
+ const mk=k=>{if(!p.diagUse||!p.ir||p.ir.key!==k)return null;const s=irSpot(p);return s?[{x:s.x,y:s.y}]:null};
+ if(pl.pair){const w=pl.w,ph=pl.ph;await pic(P,p.key,15,y,w,ph,null,mk(p.key));await pic(P,p.key2,15+w+4,y,w,ph,null,mk(p.key2));cap(p.cap1?"写真1："+p.cap1:"写真1",p.name,15,y+ph,w);cap(p.cap2?"写真2："+p.cap2:"写真2",p.name2,15+w+4,y+ph,w);y+=ph+5}
+ else{await pic(P,p.key,15,y,pl.w,pl.ph,null,mk(p.key));if(p.cap1)cap(p.cap1,"",15,y+pl.ph,pl.w);let sy=y;pl.keep.forEach(rw=>{sy=drawRow(rw,pl.sx,sy)});y+=pl.ph+(p.cap1?5:3)}
+ let over=false;pl.built.forEach(rw=>{if(!over&&y+rw.h<=y0+H-2)y=drawRow(rw,15,y);else over=true});
+ if(over){D.over.add(no);T("（文が長く、ここに入りきりませんでした。所見を短くしてください）",105,y0+H-3.2,2.6,{w:700,c:"#B42318",al:"c"})}}
+async function pgPhotos(P,D,s,arr,first,n,N){chrome(D,n,N);const pi=D.secs.find(x=>x===s);const tot=s.end-s.page+1;const idx=n-s.page+1;let y=secHead(`${s.num}. ${s.name}${tot>1?`（${idx}/${tot}）`:""}`,20);
+ if(!arr.length){T("写真がありません",105,y+10,3,{c:MUTE,al:"c"});return}
+ const H=arr.length===1&&arr[0].full?281-y:(281-y-3)/2;for(let i=0;i<arr.length;i++){await photoBlock(P,D,12,y+i*(H+3),H,arr[i].p,arr[i].no)}}
+
+function endItems(D){const r=D.r,me=D.me;const it=[];const para=(t,sz,c)=>{const ls=wrap(t,186,sz);return{h:ls.length*sz*1.6+1.5,draw:y=>{ls.forEach((l,i)=>T(l,12,y+sz*.8+i*sz*1.6,sz,{c:c||INK}))}}};
+ const sub=t=>({h:11,draw:y=>{subHead(t,y+1)}});
+ it.push(sub("おすすめの対応（急ぐ順）"));
+ const ord=r.photos.map((p,i)=>({p,no:i+1})).filter(x=>"abc".includes(x.p.sev)&&x.p.sev).sort((a,b)=>"abc".indexOf(a.p.sev)-"abc".indexOf(b.p.sev)||a.no-b.no);
+ if(ord.length){const W=[25,85,76];const hr=headRow(["程度","番号・場所・所見","おすすめの対応"],W);const tbl={};ord.forEach(x=>{const rw=mkRow([{badge:x.p.sev,w:W[0]},{t:`${noStr(x.no)}　${[x.p.where,x.p.item].filter(Boolean).join("・")}${x.p.find?"\n"+x.p.find:""}`,w:W[1]},{t:x.p.act,w:W[2]}],2.8,1.6,8);it.push({tbl,th:hr.h,h:rw.h,drawHead:y=>drawRow(hr,12,y),draw:y=>drawRow(rw,12,y)})});it.push({h:4,draw:()=>{}})}
+ else it.push(para("対応が必要な異常は記録されていません。",3.1));
+ if(r.conclusion&&D.cut){it.push(sub("結論（続き）"));String(r.conclusion).split("\n").map(t=>t.trim()).filter(Boolean).forEach(b=>{const ls=wrap(b,178,3.1);it.push({h:ls.length*5+1.2,draw:y=>{T("・",13,y+2.4,3.1,{c:NAVY,w:700});ls.forEach((l,i)=>T(l,17,y+2.4+i*5,3.1))}})})}
+ if(r.photos.some(p=>p.diagUse&&diagLine(r,p))){it.push(sub("判定の目安の決め方"));kvRows(DIAG_RULES,12,186,38,2.7,7).forEach(rw=>it.push({h:rw.h,draw:y=>drawRow(rw,12,y)}));it.push(para(DIAG_NOTE,2.6,MUTE))}
+ if(r.next){it.push(sub("次回の点検"));it.push(para(r.next,3.1))}
+ const notes=String(r.notes||"").split("\n").map(t=>t.trim()).filter(Boolean);if(notes.length){it.push(sub("この報告書について"));notes.forEach(b=>{const ls=wrap(b,178,2.8);it.push({h:ls.length*4.5+1,draw:y=>{T("・",13,y+2.2,2.8,{c:NAVY,w:700});ls.forEach((l,i)=>T(l,17,y+2.2+i*4.5,2.8,{c:INK}))}})})}
+ // 作成
+ const lines=[me.co,me.dept,me.addr,[me.tel&&"電話 "+me.tel,me.mail].filter(Boolean).join("　"),[me.person&&"作成者　"+me.person,me.qual].filter(Boolean).join("　"),r.issued?"作成日　"+jdate(r.issued):""].filter(Boolean);
+ it.push({h:12+lines.length*5+4,draw:y=>{y+=6;RR(108,y,90,lines.length*5+5,1,LBG);T("作成",112,y+4,2.7,{w:700,c:MUTE});lines.forEach((l,i)=>T(clipT(l,70,i===0?3.4:2.9,i===0?700:400),124,y+4+i*5,i===0?3.4:2.9,{w:i===0?700:400}))}});
+ return it}
+async function pgEnd(P,D,s,pg,pi,n,N){chrome(D,n,N);secHead(`${s.num}. ${s.name}${pi?"（続き）":""}`,20);for(const e of pg){let y=e.y;if(e.head){e.it.drawHead(y);y+=e.it.th}e.it.draw(y)}}
+
+/* 字の形を先に読んでおく（地図の文字・数字も） */
+const FIX="0123456789０１２３４５６７８９.／・、。（）「」〜+-—…：％%℃m²kWNo.ページ件写真報告書点検番号程度場所項目所見おすすめの対応温度差異常部平常部撮影日時高さ位置印記録機体操縦者責任者確認者承認作成目次提出先所在地方法版天気気象範囲目的許可行っていない調査試験区分決め方法令指針続き地図国土地理院全国最新シームレス至急早めに経過観察異常なし未判定見本総まとめ結論続きご覧ください会社電話作成日縮尺方位加えて数字重なる少しずらして描いています機体の位置目安写した物とはずれます読めませんでした電波のある所で作り直してください入りきりません文が長く短くしてほかの項目一覧表をご覧";
+async function fontsFor(r){const txt=[...new Set(FIX+DIAG_FIX+JSON.stringify(r)+JSON.stringify(S.me))].join("");try{await Promise.race([Promise.all(["400","700"].map(w=>document.fonts.load(`${w} 20px "Noto Sans JP"`,txt))),new Promise(ok=>setTimeout(ok,9000))])}catch(e){}return document.fonts.check('700 20px "Noto Sans JP"',"報告")}
+async function renderPage(D,i,k,pdf){const c=document.createElement("canvas");c.width=Math.round(210*k);c.height=Math.round(297*k);G=c.getContext("2d");K=k;G.fillStyle="#fff";G.fillRect(0,0,c.width,c.height);const P={pdf,imgs:[],dims:D.dims,thumb:k<5};await D.pages[i].draw(P,i+1,D.pages.length);return{c,imgs:P.imgs}}
+const optOf=()=>({stamp:!!S.prefs.stamp,map:!!S.prefs.map,fname:!!S.prefs.fname});
+let busy=false;
+async function doPreview(){if(busy)return;busy=true;const r=cur();const pr=t=>{const e=$("#xProg");if(e)e.textContent=t};try{pr("文字を読んでいます…");await fontsFor(r);const D=await layout(r,optOf());const box=$("#prev");box.innerHTML="";const k=Math.min(4.2,Math.max(3,(box.clientWidth||600)*(window.devicePixelRatio||1)/210));
+ for(let i=0;i<D.pages.length;i++){pr(`見本を作っています… ${i+1} / ${D.pages.length}`);const{c}=await renderPage(D,i,k,false);box.appendChild(c);const d=document.createElement("div");d.className="pn";d.textContent=`${i+1} / ${D.pages.length} ページ`;box.appendChild(d)}
+ pr(`${D.pages.length}ページです。下に見本があります。`);bmps.clear()}catch(e){pr("作れませんでした："+(e&&e.message||e))}busy=false}
+
+/* ========== PDF ========== */
+function pdfText(s){let h="FEFF";for(const ch of String(s)){const c=ch.codePointAt(0);if(c>0xFFFF){const v=c-0x10000;h+=(0xD800+(v>>10)).toString(16).padStart(4,"0")+(0xDC00+(v&1023)).toString(16).padStart(4,"0")}else h+=c.toString(16).padStart(4,"0")}return"<"+h.toUpperCase()+">"}
+async function buildPdf(D,prog){const enc=new TextEncoder();const parts=[];let len=0;const offs=[];const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+ const PW=595.28,PH=841.89,k=PW/210,f=v=>(Math.round(v*1000)/1000).toString();
+ const N=D.pages.length;const pgs=[];
+ for(let i=0;i<N;i++){prog(`PDF を作っています… ${i+1} / ${N} ページ`);const{c,imgs}=await renderPage(D,i,9,true);const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.9));const w=c.width,h=c.height;c.width=c.height=0;pgs.push({jpg:new Uint8Array(await blob.arrayBuffer()),w,h,imgs})}
+ let nx=4;const al=()=>nx++;const imgObj=new Map();pgs.forEach(p=>{p.po=al();p.co=al();p.bo=al();p.imgs.forEach(m=>{if(!imgObj.has(m.key))imgObj.set(m.key,al())})});
+ const obj=(n,fn)=>{offs[n]=len;push(n+" 0 obj\n");fn();push("\nendobj\n")};
+ push("%PDF-1.4\n%âãÏÓ\n");
+ obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));obj(2,()=>push(`<< /Type /Pages /Kids [${pgs.map(p=>p.po+" 0 R").join(" ")}] /Count ${N} >>`));
+ obj(3,()=>push(`<< /Title ${pdfText([(D.r.title||"").replace(/\s*\n\s*/g," "),D.r.site].filter(Boolean).join("　"))} /Producer ${pdfText("KFJ 点検報告書")} /CreationDate (D:${ymd(Date.now()).replace(/-/g,"")}) >>`));
+ for(const p of pgs){const names={};let cs=`q ${PW} 0 0 ${PH} 0 0 cm /B Do Q\n`;p.imgs.forEach(m=>{const nm="I"+imgObj.get(m.key);names[nm]=imgObj.get(m.key);cs+="q ";if(m.clip)cs+=`${f(m.clip[0]*k)} ${f(PH-(m.clip[1]+m.clip[3])*k)} ${f(m.clip[2]*k)} ${f(m.clip[3]*k)} re W n `;cs+=`${f(m.w*k)} 0 0 ${f(m.h*k)} ${f(m.x*k)} ${f(PH-(m.y+m.h)*k)} cm /${nm} Do Q\n`;(m.marks||[]).forEach(q=>{const cx=(m.x+q.x*m.w)*k,cy=PH-(m.y+q.y*m.h)*k;const ring=(R)=>{const c=.5523*R;return `${f(cx+R)} ${f(cy)} m ${f(cx+R)} ${f(cy+c)} ${f(cx+c)} ${f(cy+R)} ${f(cx)} ${f(cy+R)} c ${f(cx-c)} ${f(cy+R)} ${f(cx-R)} ${f(cy+c)} ${f(cx-R)} ${f(cy)} c ${f(cx-R)} ${f(cy-c)} ${f(cx-c)} ${f(cy-R)} ${f(cx)} ${f(cy-R)} c ${f(cx+c)} ${f(cy-R)} ${f(cx+R)} ${f(cy-c)} ${f(cx+R)} ${f(cy)} c h S `};cs+=`q 1 1 1 RG ${f(.9*k)} w ${ring(3.2*k)}0.043 0.122 0.227 RG ${f(.45*k)} w ${ring(3.9*k)}Q\n`})});
+  obj(p.po,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /B ${p.bo} 0 R ${Object.keys(names).map(nm=>`/${nm} ${names[nm]} 0 R`).join(" ")} >> >> /Contents ${p.co} 0 R >>`));
+  obj(p.co,()=>push(`<< /Length ${enc.encode(cs).length} >>\nstream\n${cs}\nendstream`));
+  obj(p.bo,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);push(p.jpg);push("\nendstream")});p.jpg=null}
+ let ii=0;for(const [key,no] of imgObj){ii++;prog(`写真を入れています… ${ii} / ${imgObj.size}`);const bl=await fget(key);let bytes=bl?new Uint8Array(await bl.arrayBuffer()):null;let d=D.dims[key];
+  if(bytes&&!(bytes[0]===0xFF&&bytes[1]===0xD8)){// PNG のロゴなどは JPEG にする
+   try{const im=await decodeImg(bl);const j=await toJpeg(im,1200,.92);bytes=new Uint8Array(await j.blob.arrayBuffer());d=[j.w,j.h]}catch(e){bytes=null}}
+  if(!bytes){const c=document.createElement("canvas");c.width=c.height=8;const g=c.getContext("2d");g.fillStyle="#EEF1F5";g.fillRect(0,0,8,8);const j=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.8));bytes=new Uint8Array(await j.arrayBuffer());d=[8,8]}
+  obj(no,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${d[0]} /Height ${d[1]} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`);push(bytes);push("\nendstream")})}
+ const total=nx;const xref=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]||0).padStart(10,"0")+" 00000 n \n";
+ push(x+`trailer\n<< /Size ${total} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF`);return new Blob(parts,{type:"application/pdf"})}
+const safeName=s=>String(s||"").replace(/[\\/:*?"<>|\s]+/g,"_").replace(/^_+|_+$/g,"").slice(0,40);
+async function doPdf(){if(busy)return;busy=true;const r=cur();const pr=t=>{const e=$("#xProg");if(e)e.textContent=t};
+ try{pr("文字を読んでいます…");const okF=await fontsFor(r);const D=await layout(r,optOf());const blob=await buildPdf(D,pr);bmps.clear();
+  if(D.mapTot&&D.mapFail===D.mapTot){pr("撮影位置の図の地図を読めなかったため、PDF を作るのをやめました。電波のある所で作り直すか、上の「撮影位置の図を入れる」を外してください。");busy=false;return}
+  const name=`点検報告書_${safeName(r.site)||"名前なし"}_${(r.date||today()).replace(/-/g,"")}.pdf`;const msg=await deliver(name,blob);pr(`${msg}（${D.pages.length}ページ・${(blob.size/1048576).toFixed(1)}MB）${okF?"":"　※文字の形を読めなかったため、この端末の文字で作りました"}${D.mapFail?"　※地図の一部を読めませんでした。電波のある所で作り直してください":""}${D.over.size?`　※${[...D.over].map(noStr).join("・")} の文が長く、入りきりませんでした。短くして作り直してください`:""}`)}
+ catch(e){pr("作れませんでした："+(e&&e.message||e))}busy=false}
+
+/* ファイルを渡す（Claudeの中→保存の確認 / スマホ→共有 / それ以外→ダウンロード） */
+const canShare=()=>!inClaude&&!!(navigator.canShare&&navigator.share);
+let dl=null;if(inClaude){window.claude.use("downloads").then(x=>{dl=x}).catch(()=>{})}
+async function deliver(name,blob){const share=$("#xShare")&&$("#xShare").checked;
+ if(share&&canShare()){const file=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return"送りました"}catch(e){if(e.name==="AbortError")return"送るのをやめました"}}}
+ if(inClaude){if(!dl){return"この画面ではファイルを保存できません"}try{await dl.save({filename:name,data:blob});return"保存しました："+name}catch(e){return e&&e.code==="declined"?"保存をやめました":"保存できませんでした（"+(e&&e.code||"不明")+"）"}}
+ const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);return"保存しました："+name}
+
+async function doCsv(){const r=cur();const q=v=>{let s=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(s)&&!/^[+-]?\d+(\.\d+)?$/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+ const H=["No.","程度","場所","項目","撮影日時","高さ(m)","緯度","経度","異常部(℃)","平常部(℃)","温度差(℃)","所見","おすすめの対応","写真1","写真2"];
+ const rows=r.photos.map((p,i)=>[p2(i+1),(SEVK[p.sev]||UNSEV).name,p.where,p.item,jdt(p.t),p.alt,p.lat,p.lon,p.tHi,p.tLo,tdiff(p)==null?"":tdiff(p),p.find,p.act,p.name,p.name2]);
+ const csv="﻿"+[H].concat(rows).map(a=>a.map(q).join(",")).join("\r\n");const msg=await deliver(`点検一覧_${safeName(r.site)||"名前なし"}_${(r.date||today()).replace(/-/g,"")}.csv`,new Blob([csv],{type:"text/csv"}));$("#xProg").textContent=msg}
+
+/* ========== バックアップ ========== */
+const b64=blob=>new Promise((ok,ng)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>ng(fr.error);fr.readAsDataURL(blob)});
+async function doBackup(id){const rs=id?S.reports.filter(r=>r.id===id):S.reports;if(!rs.length){toast("報告書がありません");return}const pr=t=>{const e=$("#bkProg");if(e)e.textContent=t;else toast(t)};
+ const keys=[];rs.forEach(r=>{r.photos.forEach(p=>{keys.push(p.key,p.key+"_t");if(p.key2)keys.push(p.key2,p.key2+"_t")});if(r.cover)keys.push(r.cover,r.cover+"_t")});if(!id&&S.me.logo)keys.push(S.me.logo);
+ const files={};let i=0;for(const k of keys){i++;pr(`写真をまとめています… ${i} / ${keys.length}`);const b=await fget(k);if(b)files[k]=await b64(b)}
+ const data={app:"kfj-tenken",v:1,at:Date.now(),reports:rs,me:id?undefined:S.me,files};const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+ const name=id?`点検報告書_${safeName(rs[0].site)||"名前なし"}_バックアップ.json`:`点検報告書_バックアップ_${today().replace(/-/g,"")}.json`;const msg=await deliver(name,blob);if(!id){S.lastBackup=Date.now();save()}pr(msg+`（${(blob.size/1048576).toFixed(1)}MB）`)}
+async function doRestore(f){let d;try{d=JSON.parse(await f.text())}catch(e){toast("読めないファイルです");return}if(!d||d.app!=="kfj-tenken"||!Array.isArray(d.reports)){toast("この道具のバックアップではありません");return}
+ /* 中身を確かめる：形のおかしい報告書・写真は読まない */
+ const okR=r=>r&&typeof r==="object"&&typeof r.id==="string"&&r.id.length<80&&KINDS[r.kind]&&Array.isArray(r.photos)&&r.photos.every(p=>p&&typeof p==="object"&&typeof p.key==="string");
+ const reps=d.reports.filter(okR);const badR=d.reports.length-reps.length;
+ const okK=k=>/^[A-Za-z0-9_-]{1,80}$/.test(k);const files=d.files&&typeof d.files==="object"?d.files:{};const ks=Object.keys(files).filter(k=>okK(k)&&typeof files[k]==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(files[k]));
+ /* この端末の方が新しい報告書は、置きかえる前に聞く */
+ const newer=reps.filter(r=>{const x=S.reports.find(y=>y.id===r.id);return x&&(x.updated||0)>(r.updated||0)});
+ let keepLocal=false;if(newer.length)keepLocal=!(await ask("置きかえますか？",`この端末の方が新しい報告書が ${newer.length}件あります（${newer.slice(0,3).map(r=>esc(r.site||"名前なし")).join("・")}${newer.length>3?" ほか":""}）。バックアップの古い内容で置きかえますか？`,"置きかえる",true));
+ const pr=t=>{const e=$("#bkProg");if(e)e.textContent=t;else toast(t)};let i=0;for(const k of ks){i++;pr(`戻しています… ${i} / ${ks.length}`);try{const res=await fetch(files[k]);await fput(k,await res.blob())}catch(e){}}
+ let add=0,rep=0,kept=0;reps.forEach(r=>{const j=S.reports.findIndex(x=>x.id===r.id);if(j>=0){if(keepLocal&&newer.includes(r)){kept++;return}S.reports[j]=r;rep++}else{S.reports.push(r);add++}});if(d.me&&typeof d.me==="object")Object.keys(d.me).forEach(k=>{if((typeof d.me[k]==="string"||typeof d.me[k]==="number")&&d.me[k]&&!S.me[k])S.me[k]=d.me[k]});save();pr(`読み込みました（新しく ${add}件・置きかえ ${rep}件${kept?`・この端末のままにした ${kept}件`:""}${badR?`・読めなかった ${badR}件`:""}）`);if(curView()==="list")R.list()}
+
+/* ========== はじめ ========== */
+route();
+if("serviceWorker" in navigator&&!inClaude&&window.isSecureContext){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* ========== 合言葉（受講生向け。はじめの1回だけ聞く。合言葉そのものは書かず、ハッシュだけを置く） ========== */
+const GATE_H="e7ce4df8b3f6aca8883ace0481a8d18b343fb3e6437d8c2897466cfc1e8e53af",GATE_K="kfj-tenken-gate";
+async function gateHash(s){const t=String(s||"").normalize("NFKC").replace(/\s+/g,"");const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("kfj-drone-techo:"+t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+function gateOk(){try{return localStorage.getItem(GATE_K)==="ok"}catch(e){return false}}
+function gate(){if(gateOk()||!(window.crypto&&crypto.subtle))return;const g=$("#gate"),inp=$("#gateIn");g.hidden=false;document.body.classList.add("gated");
+ const go=async()=>{let h="";try{h=await gateHash(inp.value)}catch(e){}if(h===GATE_H){try{localStorage.setItem(GATE_K,"ok")}catch(e){}g.hidden=true;document.body.classList.remove("gated")}else{$("#gateMsg").textContent="合言葉が違います。もう一度入れてください。";inp.select()}};
+ $("#gateGo").addEventListener("click",go);inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});setTimeout(()=>inp.focus(),60)}
+gate();
+}
+</script>
+</body>
+</html>
